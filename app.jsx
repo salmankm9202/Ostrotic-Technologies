@@ -25,6 +25,8 @@ import {
   ShieldCheck,
   Mail,
   Phone,
+  Play,
+  Pause,
 } from "lucide-react";
 import {
   siReact,
@@ -186,6 +188,10 @@ function App() {
     [service, choose] = useState(""),
     [scrolled, scroll] = useState(false);
   const [plan, prepare] = useState([]);
+  const [autoSlide, autoSet] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const touchStart = React.useRef(null);
+  const moveSlide = (delta) => { autoSet(false); show(current => (current + delta + pics.length) % pics.length); };
+  const selectSlide = (index) => { autoSet(false); show(index); };
   useEffect(() => {
     // Load the remaining slides after the first scene has begun loading.
     pics.forEach((name) => {
@@ -217,6 +223,20 @@ function App() {
   const here = page === "product" ? "work" : Object.hasOwn(labels, page) ? page : "home",
     home = here === "home",
     id = paths.indexOf(here);
+  useEffect(() => {
+    if (!home || !autoSlide) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) show(current => (current + 1) % pics.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [home, autoSlide]);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const changed = event => { if (event.matches) autoSet(false); };
+    if (motion.addEventListener) motion.addEventListener("change", changed);
+    else motion.addListener(changed);
+    return () => { if (motion.removeEventListener) motion.removeEventListener("change", changed); else motion.removeListener(changed); };
+  }, []);
   useEffect(() => {
     function route() {
       go(location.hash.slice(1) || "home");
@@ -381,28 +401,29 @@ function App() {
         {home ? (
           <>
             <section
-              className={"hero slide" + slide}
+              className={"hero slide" + slide + (autoSlide ? " auto-playing" : "")}
               aria-roledescription="carousel"
               aria-label={tr("Featured scenes|Highlights|Scènes à la une|Scene in evidenza")}
               onKeyDown={(e) => {
                 if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
                   e.preventDefault();
-                  show((current) => (current + (e.key === "ArrowRight" ? 1 : 2)) % pics.length);
+                  moveSlide(e.key === "ArrowRight" ? 1 : -1);
                 }
               }}
+              onMouseEnter={() => autoSet(false)}
+              onFocusCapture={(e) => { if (!e.target.closest(".carousel-play")) autoSet(false); }}
               onTouchStart={(e) => {
-                let t = e.touches[0];
-                e.currentTarget.dataset.start = [t.clientX, t.clientY].join(
-                  ",",
-                );
+                if (e.touches.length !== 1) { touchStart.current = null; return; }
+                const t = e.touches[0];
+                touchStart.current = [t.clientX, t.clientY];
               }}
+              onTouchCancel={() => { touchStart.current = null; }}
               onTouchEnd={(e) => {
-                const [x, y] = (e.currentTarget.dataset.start || "").split(",")
-                    .map(Number),
-                  t = e.changedTouches[0],
-                  dx = t.clientX - x;
-                if (Math.abs(dx) > 65 && Math.abs(t.clientY - y) < 45)
-                  show((slide + (dx < 0 ? 1 : 2)) % 3);
+                const start = touchStart.current;
+                touchStart.current = null;
+                if (!start || !e.changedTouches.length) return;
+                const [x,y] = start, t = e.changedTouches[0], dx = t.clientX-x, dy=t.clientY-y;
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.6) moveSlide(dx < 0 ? 1 : -1);
               }}
             >
               <img
@@ -414,7 +435,7 @@ function App() {
                 onError={(e) => { if (!e.currentTarget.src.endsWith(".webp")) e.currentTarget.src = pics[slide] + ".webp"; }}
               />
               <div className="wrap heroInner">
-                <div className="copy" key={slide} aria-live="polite">
+                <div className="copy" key={slide} aria-live={autoSlide ? "off" : "polite"}>
                   <small>
                     <i />
                     {tr(
@@ -441,19 +462,20 @@ function App() {
                 </div>
                 <div className="controls">
                   <div>
-                    <b>{num(slide)}</b>
+                    <b className="scene-count">{num(slide)}</b>
                     {pics.map((x, i) => (
                       <button
                         className="dash"
                         key={x}
                         aria-pressed={slide === i}
                         aria-label={heads[i][lang].replace("/", " ")}
-                        onClick={() => show(i)}
+                        onClick={() => selectSlide(i)}
                       />
                     ))}
                     03
                   </div>
-                  <div>
+                  <div className="carousel-actions">
+                    <button type="button" className="circle carousel-play" aria-label={autoSlide ? tr("Pause slides|Slides pausieren|Mettre en pause|Metti in pausa") : tr("Play slides|Slides abspielen|Lancer les slides|Riproduci slide")} onClick={() => autoSet(current => !current)}>{autoSlide ? <Pause size={19}/> : <Play size={19}/>}</button>
                     {[-1, 1].map((n) => (
                       <button
                         className="circle"
@@ -463,7 +485,7 @@ function App() {
                             ? tr("Next|Weiter|Suivant|Avanti")
                             : tr("Previous|Zurück|Précédent|Indietro")
                         }
-                        onClick={() => show((slide + n + 3) % 3)}
+                        onClick={() => moveSlide(n)}
                       >
                         {n === 1 ? <ArrowRight /> : <ArrowLeft />}
                       </button>
@@ -755,8 +777,10 @@ function InquirySuccess({ tr, formRef, onNew }) {
     const el = dialogRef.current;
     // This component only mounts after the server confirms delivery.
     if (el && typeof el.showModal === "function" && !el.open) {
-      el.showModal();
-      closeRef.current?.focus({ preventScroll: true });
+      try {
+        el.showModal();
+        closeRef.current?.focus({ preventScroll: true });
+      } catch { /* The inline success card remains accessible if a browser cannot open a dialog. */ }
     }
     return () => {
       if (el?.open) el.close();
@@ -779,11 +803,15 @@ function InquirySuccess({ tr, formRef, onNew }) {
     </div>
   );
 }
+function localDateString(now = new Date()) {
+  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+}
 function Inquiry({ tr, lang, service, choose, plan, prepare }) {
   const [state, set] = useState(""),
     [draft, save] = useState("");
   const reviewing = ["review", "error", "busy"].includes(state);
   const formRef = React.useRef(null);
+  const payloadRef = React.useRef(null), sendingRef = React.useRef(false);
   const [brief, update] = useState(() =>
     plan
       .map(
@@ -802,8 +830,10 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
       formRef.current?.scrollIntoView({ block: "start" });
   }, [state]);
 
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault();
+    if (state === "review") { sendInquiry(); return; }
+    if (state === "error" || sendingRef.current) return;
     const data = Object.fromEntries(new FormData(e.currentTarget));
     if (data._honey || state === "busy") return;
     if (!data.name.trim() || !data.message.trim()) {
@@ -834,11 +864,16 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )
         .join("\n"),
     );
-    if (state === "error" || (!canSend && state === "review")) return;
-    if (state !== "review") {
-      set("review");
-      return;
-    }
+    // The second step must not revalidate controls that are hidden in the review view.
+    // Use the same validated values displayed in the review, even if mobile autofill fires later.
+    payloadRef.current = { ...data };
+    set("review");
+  }
+
+  async function sendInquiry() {
+    if (!canSend || state !== "review" || sendingRef.current || !payloadRef.current) return;
+    sendingRef.current = true;
+    const data = payloadRef.current;
     set("busy");
     try {
       const r = await fetch(
@@ -863,6 +898,8 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
       set("sent");
     } catch {
       set("error");
+    } finally {
+      sendingRef.current = false;
     }
   }
   if (state === "sent")
@@ -871,6 +908,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
       prepare([]);
       update("");
       save("");
+      payloadRef.current = null;
       set("");
     }} />;
   return (
@@ -878,7 +916,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
       ref={formRef}
       className={reviewing ? "reviewing" : ""}
       onSubmit={submit}
-      onChange={() => state !== "busy" && set("")}
+      onChange={() => state === "invalid" && set("")}
     >
       <fieldset disabled={state === "busy"}>
         <div className="wide stage">
@@ -948,7 +986,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
           <input
             type="date"
             name="target"
-            min={new Date().toLocaleDateString("sv-SE")}
+            min={localDateString()}
           />
         </label>
         <label className="wide">
@@ -979,6 +1017,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
               type="button"
               className="link edit"
               onClick={() => {
+                payloadRef.current = null;
                 set("");
                 requestAnimationFrame(() =>
                   formRef.current?.querySelector("[name=name]").focus(),
@@ -1002,6 +1041,8 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )}
         <button
           className="btn wide"
+          type={reviewing ? "button" : "submit"}
+          onClick={state === "review" ? sendInquiry : undefined}
           hidden={state === "error" || (!canSend && reviewing)}
           disabled={state === "error" || (!canSend && reviewing)}
         >

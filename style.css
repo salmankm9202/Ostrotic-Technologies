@@ -1789,3 +1789,43 @@ form [role=status] p{line-height:1.6;}
 .inquiry-confirm-button {width:100%;justify-content:center;min-height:51px;gap:12px;}
 .inquiry-success-dialog button:focus-visible {outline:2px solid #426e10;outline-offset:4px;}
 @media (max-width:480px){.inquiry-success-dialog {padding:36px 22px 25px;border-radius:17px;}.inquiry-success-dialog .inquiry-success-icon {width:69px;height:69px;margin-bottom:18px;}}
+
+/* Studio 13: polished carousel, clear navigation and restrained motion. */
+.hero {touch-action:pan-y;}
+.hero .back {animation:studio-scene-in 900ms cubic-bezier(.18,.6,.22,1) both;}
+.hero .copy {animation:studio-content-in 520ms cubic-bezier(.2,.65,.3,1) both;}
+@keyframes studio-scene-in {from{opacity:.25;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes studio-content-in {from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:none}}
+.controls {align-items:center;gap:12px;bottom:22px;}
+.controls>div:first-child{gap:9px;}
+.controls .scene-count{font-size:15px;color:#d8fa9e}
+.controls .dash {position:relative;background:transparent;width:42px;min-height:42px;padding:0;}
+.controls .dash::before,.controls .dash::after {content:"";position:absolute;height:3px;left:0;right:0;top:50%;background:#b4c6d04d;border-radius:6px;}
+.controls .dash[aria-pressed="true"]::after {background:#bfff57;}
+.auto-playing .controls .dash[aria-pressed="true"]::after {transform-origin:left;animation:studio-progress 8s linear both;}
+@keyframes studio-progress {from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.controls .carousel-actions{gap:8px;}
+.controls .carousel-actions .circle{margin:0;min-width:44px;min-height:44px;}
+.controls .carousel-play{border-color:#b6d3e04f;color:#e4f1f9;}
+.controls .carousel-play:hover{color:#102438;}
+.hero .btn,.hero .ghost {transition:transform .2s ease,background .2s ease,box-shadow .2s ease;}
+.hero .btn:hover,.hero .ghost:hover {transform:translateY(-2px);box-shadow:0 12px 32px #03132275;}
+@media(max-width:760px) {
+ .heroInner,.slide0 .heroInner{padding-bottom:117px;}
+ .controls{bottom:15px;gap:8px;}
+ .controls>div:first-child{gap:6px;}
+ .controls .dash{width:clamp(15px,5vw,26px);}
+ .controls .carousel-actions{gap:5px;}
+ .controls .carousel-actions .circle{width:44px;height:44px;}
+ .controls .scene-count{font-size:13px;}
+}
+@media(max-width:360px) {
+ .controls>div:first-child{gap:4px;}
+ .controls .carousel-actions{gap:4px;}
+ .controls {gap:5px;}
+}
+@media (prefers-reduced-motion: reduce) {
+ .hero .back,.hero .copy,.auto-playing .controls .dash[aria-pressed="true"]::after{animation:none!important;}
+ .hero .btn,.hero .ghost{transition:none;}
+ .hero .btn:hover,.hero .ghost:hover{transform:none;}
+}
