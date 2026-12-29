@@ -1551,3 +1551,47 @@ footer p {margin-top:24px;color:#afbeca;font-size:13px;}
 @media(max-width:980px){.cards {grid-template-columns:repeat(2,minmax(0,1fr));}.hero .copy {max-width:650px}.foot .logo {margin-right:0;}}
 @media(max-width:760px){.wrap {width:90%;}.heroInner,.slide0 .heroInner {min-height:max(560px,81svh);padding:112px 0 95px;}.copy h1 {font-size:clamp(35px,8.3vw,56px);}.hero .copy p {font-size:16px;}.hero:after,.slide0:after {background:linear-gradient(90deg,#031020db,#03102090),linear-gradient(0deg,#031020ca,transparent 80%);}.controls {bottom:22px;gap:7px;}.controls div {gap:7px;}.stack{justify-content:center;padding:18px 4%;gap:14px 18px;}.cards{grid-template-columns:1fr;gap:12px;}.cards a{padding:22px;}.cards h3{margin-top:18px;}.inner{padding:108px 0 50px;}.row{align-items:flex-start;gap:10px;}.row .link {white-space:normal;}.contact-summary{margin-bottom:22px;}.foot {gap:13px 18px;}.foot .logo{width:100%;}.bar .btn{display:none;}}
 @media(prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* Studio 9: contact-first visual hierarchy and a structured footer. */
+.hero .copy h1 { max-width: 15ch; }
+.hero .copy small {display:inline-flex; align-items:center; color:#dce8e6;}
+.copy h1 .hero-accent {color:#bfff57;}
+.cards a {border:1px solid #e0e6e5; border-radius:18px;box-shadow:0 6px 24px #10202a09;}
+.cards a h3 {font-size:clamp(20px,1.65vw,27px);font-weight:730;}
+.example-cards a {border-top:3px solid #9bd73e;}
+.contact-links {display:grid;grid-template-columns:1fr;gap:11px;margin:24px 0 14px;}
+.contact-links > a {display:flex;align-items:center;gap:14px;border:1px solid #dae3df;background:white;border-radius:14px;padding:15px 17px;min-width:0;color:#112329;text-decoration:none;transition:background .2s,border-color .2s;}
+.contact-links > a:hover {background:#f1f9e5;border-color:#91b954;}
+.contact-links > a > span:nth-child(2) {flex:1;min-width:0;}
+.contact-links strong {display:block;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.025em;font-weight:750;overflow-wrap:anywhere;line-height:1.35;}
+.contact-links small {display:block;font-size:10px;letter-spacing:.13em;font-weight:750;color:#65736d;margin:0 0 5px;line-height:1.4;}
+.contact-links small:before {display:none;}
+.contact-icon {display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#eaf5d9;color:#38641c;flex-shrink:0;}
+.contact-arrow {color:#58706a;flex-shrink:0;}
+.contact-region {display:flex;align-items:center;gap:9px;color:#53645f;font-size:13px;margin:0 0 26px;}
+.contact-summary {padding:25px;border:1px solid #dce5e0;background:#eef3ef;box-shadow:none;}
+.contact-summary h3 {font-size:21px;}
+.email-brief {margin:12px 18px 8px 0;display:inline-flex!important;}
+form {border:1px solid #dfe7e4;box-shadow:0 15px 45px #152b3010;padding:clamp(22px,3.5vw,46px);}
+form label input, form label select, form label textarea {border-radius:9px;}
+form :is(input,select,textarea):focus-visible {outline:2px solid #729c34;outline-offset:2px;}
+.footer-grid {display:grid;grid-template-columns:1.05fr .8fr 1.25fr;gap:clamp(24px,5vw,72px);align-items:start;padding:14px 0 30px;}
+.footer-brand .logo {width:max-content;}
+.footer-brand p {font-size:14px;margin-top:16px;max-width:29ch;line-height:1.75;}
+.footer-grid h3 {font-size:14px;letter-spacing:.02em;color:#f5f7f7;margin:4px 0 17px;font-weight:750;}
+.footer-navlinks {display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+.footer-navlinks a {font-size:14px;color:#aebdc1;text-decoration:none;}
+.footer-navlinks a:hover {color:#bfff57;}
+.footer-contact .contact-links {margin:0;gap:8px;}
+.footer-contact .contact-links > a {background:#132635;color:#f1f6f5;border-color:#2a404b;padding:10px 12px;border-radius:11px;}
+.footer-contact .contact-links > a:hover {background:#203744;border-color:#91b954;}
+.footer-contact .contact-links strong {font-size:15px;}
+.footer-contact .contact-links small {color:#a4b8b5;font-size:9px;}
+.footer-contact .contact-icon {width:34px;height:34px;border-radius:8px;background:#274439;color:#c4f980;}
+.footer-contact .contact-icon svg {width:17px;height:17px;}
+.footer-contact .contact-arrow {color:#aabdb9;}
+.footer-bottom {display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2a3d47;padding-top:16px;color:#aebdc1;font-size:13px;gap:16px;}
+.footer-bottom button {border:1px solid #41545d;border-radius:9px;background:#162e3a;color:#e9f6f1;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;}
+footer .footer-bottom + p {margin:5px 0 0;font-size:12px;}
+@media(max-width:950px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px;}.footer-contact{grid-column:1/-1;}.footer-contact .contact-links{grid-template-columns:1fr 1fr;}}
+@media(max-width:620px){.hero .copy h1{max-width:100%;}.footer-grid{grid-template-columns:1fr;gap:26px;}.footer-contact{grid-column:auto;}.footer-contact .contact-links{grid-template-columns:1fr;}.footer-brand p{max-width:34ch;}.contact-links{margin-top:18px;}.email-brief{width:100%;margin:10px 0;}}

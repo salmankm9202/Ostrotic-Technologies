@@ -21,7 +21,7 @@ export const slides = [
 ];
 export const descriptions = [
   [
-    "Development of web applications, internal tools and data automation that helps teams work more efficiently.",
+    "We build web applications, internal tools and automation that reduce repetitive work and make business data easier to use.",
     "Wir entwickeln Webanwendungen, interne Werkzeuge und Datenautomatisierung für effizientere Arbeitsabläufe.",
     "Nous développons des applications web, des outils internes et des automatisations pour améliorer le travail des équipes.",
     "Sviluppiamo applicazioni web, strumenti interni e automazioni per rendere il lavoro più efficiente.",

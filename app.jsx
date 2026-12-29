@@ -23,6 +23,8 @@ import {
   Database,
   PenTool,
   ShieldCheck,
+  Mail,
+  Phone,
 } from "lucide-react";
 import {
   siReact,
@@ -41,6 +43,16 @@ import {
   languages,
 } from "./copy";
 const canSend = window.OSTROTIC_INQUIRY_ENABLED === true;
+const businessEmail = "Info@Ostrotic.com";
+const businessPhone = "+41 76 769 05 17";
+const telephoneHref = "tel:+41767690517";
+const emailHref = (body = "") => "mailto:" + businessEmail + "?subject=" + encodeURIComponent("Ostrotic project inquiry") + (body ? "&body=" + encodeURIComponent(body) : "");
+function ContactDetails({tr, compact = false}) {
+  return <div className={"contact-links" + (compact ? " compact" : "")}>
+    <a href={emailHref()}><span className="contact-icon"><Mail size={21}/></span><span><small>{tr("EMAIL|E-MAIL|E-MAIL|EMAIL")}</small><strong>{businessEmail}</strong></span><ArrowUpRight size={17} className="contact-arrow"/></a>
+    <a href={telephoneHref}><span className="contact-icon"><Phone size={21}/></span><span><small>{tr("PHONE|TELEFON|TÉLÉPHONE|TELEFONO")}</small><strong>{businessPhone}</strong></span><ArrowUpRight size={17} className="contact-arrow"/></a>
+  </div>;
+}
 const num = (i) => "0" + (i + 1);
 import {
   MoveDown,
@@ -129,9 +141,9 @@ for (const [path, icon, tools, ...translations] of additions) {
 const pics = ["prism", "studio", "pass"];
 const heads = [
   [
-    "Custom software/for your business",
-    "Individuelle Software/für Ihr Unternehmen",
-    "Des logiciels/pour votre activité",
+    "Software built/around your business",
+    "Software nach Maß/für Ihr Unternehmen",
+    "Des logiciels adaptés/à votre activité",
     "Software su misura/per la tua azienda",
   ],
   [
@@ -664,7 +676,9 @@ function App() {
                       "Tell us what you want to build, who will use it and when you need it.|Was möchten Sie entwickeln, für wen und bis wann?|Que voulez-vous créer, pour qui et pour quand ?|Cosa vuoi creare, per chi ed entro quando?",
                     ),
                   )}
-                  <p className="muted-contact">{tr("Tell us about your needs, even if your scope and budget are not final.|Beschreiben Sie Ihre Anforderungen, auch wenn Umfang und Budget noch offen sind.|Décrivez vos besoins, même si le périmètre et le budget restent à définir.|Descrivi le tue esigenze, anche se progetto e budget non sono definitivi.")}</p>
+                  <p className="muted-contact">{tr("A short description is enough to get the conversation started.|Eine kurze Beschreibung genügt für den ersten Austausch.|Une courte description suffit pour commencer.|Una breve descrizione basta per iniziare.")}</p>
+                  <ContactDetails tr={tr}/>
+                  <div className="contact-region"><Globe size={16}/>{tr("Germany, Switzerland & remote projects|Deutschland, Schweiz & Remote-Projekte|Allemagne, Suisse et projets à distance|Germania, Svizzera e progetti da remoto")}</div>
                   <aside className="contact-summary">
                     <h3>{tr("What to include|Was Sie angeben können|Ce qu’il faut inclure|Cosa includere")}</h3>
                     {[tr("Your business challenge or existing system|Ihre Aufgabe oder Ihr bestehendes System|Votre besoin ou système existant|Il tuo problema o sistema esistente"),tr("The desired result|Das gewünschte Ergebnis|Le résultat souhaité|Il risultato desiderato"),tr("Your preferred timeline and budget|Ihr Zeitrahmen und Budget|Vos délais et votre budget|Tempi e budget")].map(t=><div className="line" key={t}><Check size={18}/><span>{t}</span></div>)}
@@ -685,7 +699,7 @@ function App() {
                 )}
                 <p>{canSend
                   ? tr("When online delivery is enabled, FormSubmit forwards your inquiry to our inquiry inbox.|Bei aktivierter Online-Übermittlung leitet FormSubmit Ihre Anfrage an unser Anfragepostfach weiter.|Si l’envoi en ligne est activé, FormSubmit transmet votre demande à notre boîte de réception.|Se l’invio online è attivo, FormSubmit inoltra la richiesta alla nostra casella richieste.")
-                  : tr("The inquiry builder works locally. Your information is not transmitted; you can download your own brief.|Der Anfrage-Editor arbeitet lokal. Ihre Daten werden nicht übermittelt; Sie können Ihre Anfrage herunterladen.|Le formulaire fonctionne localement. Vos données ne sont pas envoyées; vous pouvez télécharger votre demande.|Il modulo funziona localmente. I dati non vengono trasmessi; puoi scaricare la richiesta.")}</p>
+                  : tr("The inquiry builder runs locally. Your information is not sent automatically. If you open the email draft, your email application prepares a message; you decide whether to send it.|Der Anfrage-Editor arbeitet lokal. Ihre Daten werden nicht automatisch gesendet. Beim Öffnen des E-Mail-Entwurfs erstellt Ihr E-Mail-Programm eine Nachricht; Sie entscheiden über den Versand.|Le formulaire fonctionne localement. Aucun envoi automatique. Votre messagerie prépare un brouillon que vous choisissez d’envoyer ou non.|Il modulo funziona localmente. Nessun invio automatico. L’app email prepara una bozza e sei tu a decidere se inviarla.")}</p>
                 <br />
                 {canSend && <><a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}</>}
                 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
@@ -708,17 +722,16 @@ function App() {
               {button(start, "contact")}
             </div>
           )}
-          <div className="foot">
-            <Logo />
+          <div className="footer-grid">
+            <div className="footer-brand"><Logo/><p>{tr("Practical software development, automation and integration for businesses.|Praxisnahe Softwareentwicklung, Automatisierung und Integration für Unternehmen.|Développement logiciel, automatisation et intégration pour les entreprises.|Sviluppo software, automazione e integrazione per le aziende.")}</p></div>
+            <div className="footer-nav"><h3>{tr("Explore|Entdecken|Découvrir|Esplora")}</h3><div className="footer-navlinks">
             {Object.entries({ ...nav, contact, privacy }).map(([k, v]) => (
-              <a key={k} href={"#" + k}>
-                {v}
-              </a>
+              <a key={k} href={"#" + k}>{v}</a>
             ))}
-            <button aria-label="Top" onClick={() => window.scrollTo(0, 0)}>
-              <ArrowUp />
-            </button>
+            </div></div>
+            <div className="footer-contact"><h3>{tr("Get in touch|Kontakt aufnehmen|Nous contacter|Contattaci")}</h3><ContactDetails tr={tr} compact/></div>
           </div>
+          <div className="footer-bottom"><span>{tr("Software development studio|Studio für Softwareentwicklung|Studio de développement logiciel|Studio di sviluppo software")}</span><button aria-label={tr("Back to top|Nach oben|Retour en haut|Torna in alto")} onClick={() => window.scrollTo({top:0,behavior:"smooth"})}><ArrowUp size={18}/></button></div>
           <p>
             © {new Date().getFullYear()} Ostrotic Technologies ·{" "}
             {tr(
@@ -934,7 +947,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         <p className="wide">
           {canSend
             ? tr("FormSubmit forwards your details to our business inbox. Please omit sensitive data.|FormSubmit leitet Ihre Angaben an unser Anfragepostfach weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées à notre boîte de réception. Évitez les données sensibles.|FormSubmit inoltra i dati alla nostra casella richieste. Evita dati sensibili.")
-            : tr("Online delivery is not available yet. Review and download your project brief; no data is sent.|Die Online-Übermittlung ist noch nicht verfügbar. Prüfen und laden Sie Ihre Anfrage herunter; es werden keine Daten gesendet.|L’envoi en ligne n’est pas encore disponible. Vérifiez et téléchargez votre demande; aucune donnée n’est envoyée.|L’invio online non è ancora disponibile. Verifica e scarica la tua richiesta; nessun dato viene inviato.")}
+            : tr("Review your project brief, then open it in your email app or download a copy. No details are sent automatically.|Prüfen Sie Ihre Anfrage und öffnen Sie diese in Ihrem E-Mail-Programm oder speichern Sie eine Kopie. Es wird nichts automatisch gesendet.|Vérifiez votre demande, puis ouvrez-la dans votre messagerie ou téléchargez une copie. Aucun envoi automatique.|Verifica la richiesta, poi aprila nell’app email o scarica una copia. Nessun invio automatico.")}
           {canSend && <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer"> FormSubmit ↗</a>}
         </p>
         {["review", "error", "busy"].includes(state) && (
@@ -953,6 +966,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
               <ArrowLeft size={16} />
               {tr("Edit details|Angaben ändern|Modifier|Modifica")}
             </button>
+            {(!canSend || state === "error") && <a className="btn email-brief" href={emailHref(draft)}><Mail size={18}/>{tr("Open email draft|E-Mail-Entwurf öffnen|Ouvrir le brouillon|Apri bozza email")}<ArrowUpRight size={18}/></a>}
             <a
               className="link"
               download="Ostrotic.txt"

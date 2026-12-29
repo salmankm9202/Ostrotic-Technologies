@@ -1,2 +1,2 @@
-// Online delivery remains disabled until the provider test confirms it.
+// Automatic delivery stays disabled until end-to-end delivery is verified.
 window.OSTROTIC_INQUIRY_ENABLED = false;
