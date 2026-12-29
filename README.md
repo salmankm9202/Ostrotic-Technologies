@@ -9,7 +9,7 @@ This repository contains the React source, design assets and production bundle f
 A React site with 18 addressable views in English, German, French and Italian. Routes use hashes so direct links work on GitHub Pages without a server rewrite.
 
 ## Setup
-Use Node 20+ and npm. Run `npm ci`, then `npm run build`. Serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000/. Commit site.js after changing app.jsx, expansion.jsx or copy.js. Static deployment uses the checked-in bundle. The deployed ASP.NET handler uses a fixed FormSubmit recipient stored in the server-only App_Data/recipient.txt file. Do not commit this file. Set OSTROTIC_INQUIRY_ENABLED in settings.js after configuring and testing delivery.
+Use Node 20+ and npm. Run `npm ci`, then `npm run build`. Serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000/. Commit site.js after changing app.jsx, expansion.jsx or copy.js. Static deployment uses the checked-in bundle. The deployed ASP.NET handler relays validated inquiries to a Google Apps Script web app with a fixed private recipient and a server-only token. Configure the deployment URL and token in App_Data/relay-config.json on the hosting server. Never commit that file. Set OSTROTIC_INQUIRY_ENABLED in the production settings.js only after configuring and testing delivery. Keep static hosting disabled by default.
 
 ## Pages
 - #home — three hero scenes, services, example solutions, delivery process and FAQ
@@ -22,7 +22,7 @@ Use Node 20+ and npm. Run `npm ci`, then `npm run build`. Serve this directory w
 - Example localized deep link — ?lang=de#integrations
 
 ## Inquiry operations
-Select a service and review the brief. A visitor can download the text. Once the private server recipient is configured, visitors can submit an inquiry without seeing the recipient’s email address. The server relays inquiries to FormSubmit. FormSubmit requires a one-time recipient activation when setting up an address. Check the recipient inbox and spam folder, activate, then test again. Confirm receipt before relying on the automated route. When automated delivery is disabled, the public form offers a prefilled email draft to Info@Ostrotic.com or a downloadable brief. Opening the draft does not send it. Public phone: +41 76 769 05 17. The site does not store a copy in a database. Review legal registration details, business disclosures, third-party privacy terms and recipient settings before commercial launch.
+Select a service and review the brief. Visitors can revise their details, download a copy, or submit through the deployed contact endpoint. The server validates origin, required fields, request size and rate limits; it calls the Google Apps Script relay configured in IIS-protected App_Data. The relay requires a private server token, sends only to the configured owner's mailbox, and returns a success status. Confirm actual inbox receipt after deployment. Static preview mode offers a prefilled email draft or downloadable brief instead. Public phone and email are shown separately from the private destination. No inquiry data is stored in a website database. Review legal registration details, business disclosures and third-party privacy terms before commercial launch.
 
 ## Assets
 Instrument Serif under SIL OFL. Original generated Zürich, Alpine, architecture and road illustrations. Manrope under SIL OFL, Lucide icons, Simple Icons brand marks. Technology logos do not imply endorsement.

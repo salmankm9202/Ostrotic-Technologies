@@ -699,10 +699,10 @@ function App() {
                   ),
                 )}
                 <p>{canSend
-                  ? tr("When online delivery is enabled, FormSubmit forwards your inquiry to our inquiry inbox.|Bei aktivierter Online-Übermittlung leitet FormSubmit Ihre Anfrage an unser Anfragepostfach weiter.|Si l’envoi en ligne est activé, FormSubmit transmet votre demande à notre boîte de réception.|Se l’invio online è attivo, FormSubmit inoltra la richiesta alla nostra casella richieste.")
+                  ? tr("When you submit, we use Google’s email service to forward your inquiry to our private inbox for responding to you. Please do not include confidential information.|Beim Senden leiten wir Ihre Anfrage über den E-Mail-Dienst von Google an unser privates Anfragepostfach weiter, um Ihnen zu antworten. Bitte geben Sie keine vertraulichen Daten an.|Lors de l’envoi, nous utilisons le service de messagerie de Google pour transmettre votre demande à notre boîte de réception privée afin de vous répondre. Ne transmettez pas de données confidentielles.|Al momento dell’invio utilizziamo il servizio email di Google per inoltrare la richiesta alla nostra casella privata e risponderti. Non inviare informazioni riservate.")
                   : tr("The inquiry builder runs locally. Your information is not sent automatically. If you open the email draft, your email application prepares a message; you decide whether to send it.|Der Anfrage-Editor arbeitet lokal. Ihre Daten werden nicht automatisch gesendet. Beim Öffnen des E-Mail-Entwurfs erstellt Ihr E-Mail-Programm eine Nachricht; Sie entscheiden über den Versand.|Le formulaire fonctionne localement. Aucun envoi automatique. Votre messagerie prépare un brouillon que vous choisissez d’envoyer ou non.|Il modulo funziona localmente. Nessun invio automatico. L’app email prepara una bozza e sei tu a decidere se inviarla.")}</p>
                 <br />
-                {canSend && <><a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}</>}
+                {canSend && <><a href="https://policies.google.com/privacy">Google ↗</a> ·{" "}</>}
                 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
                   GitHub ↗
                 </a>
@@ -814,12 +814,8 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({
-            ...data,
-            _subject: "Ostrotic • " + data.service,
-            _template: "table",
-          }),
-          signal: AbortSignal.timeout(40000),
+          body: JSON.stringify(data),
+          ...(typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(50000) } : {}),
         },
       );
       const result = await r.json();
@@ -843,6 +839,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
             "Inquiry submitted|Anfrage übermittelt|Demande envoyée|Richiesta inviata",
           )}
         </h3>
+        <p>{tr("Thank you. Your project details were delivered to our inquiry inbox. We will reply to the email address you provided.|Vielen Dank. Ihre Projektdetails wurden an unser Anfragepostfach übermittelt. Wir antworten an die angegebene E-Mail-Adresse.|Merci. Votre demande a été transmise à notre messagerie. Nous répondrons à l’adresse indiquée.|Grazie. La richiesta è stata trasmessa alla nostra casella. Risponderemo all’indirizzo indicato.")}</p>
         <button
           className="btn"
           onClick={() => {
@@ -875,6 +872,9 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
                   "Project details|Projektdetails|Votre projet|Dettagli progetto",
                 )}
           </h3>
+          <p className="form-hint">{reviewing
+            ? tr("Check your details before sending. You can make changes at any time.|Prüfen Sie Ihre Angaben vor dem Senden. Änderungen sind jederzeit möglich.|Vérifiez vos informations avant l’envoi. Vous pouvez les modifier.|Controlla i dati prima dell’invio. Puoi modificarli.")
+            : tr("Fields marked * are required. Tell us a little about what you need.|Pflichtfelder sind mit * markiert. Beschreiben Sie kurz Ihr Anliegen.|Les champs marqués * sont obligatoires. Décrivez brièvement votre besoin.|I campi con * sono obbligatori. Descrivi brevemente la tua richiesta.")}</p>
         </div>
         <input name="_honey" type="hidden" />
         <label>
@@ -911,7 +911,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         <label>
           {tr("Budget|Budget|Budget|Budget")} (CHF)
           <select name="budget">
-            <option>—</option>
+            <option value="">{tr("Not decided|Noch offen|À définir|Da definire")}</option>
             {["< 500", "500 – 1,500", "1,500 – 5,000", "5,000 – 15,000", "15,000 +"].map(
               (b) => (
                 <option key={b}>{b}</option>
@@ -941,15 +941,16 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
             onChange={(e) => update(e.target.value)}
             required
             name="message"
-            rows="4"
+            rows="5"
+            placeholder={tr("Example: automate our Excel reports, connect two systems, or build a customer portal. What is the desired result?|Beispiel: Excel-Berichte automatisieren, Systeme verbinden oder ein Kundenportal entwickeln. Was ist das gewünschte Ergebnis?|Exemple : automatiser des rapports Excel, connecter deux systèmes ou créer un portail client. Quel est le résultat souhaité ?|Esempio: automatizzare report Excel, collegare due sistemi o creare un portale clienti. Qual è il risultato desiderato?")}
             maxLength="3500"
           />
         </label>
         <p className="wide">
           {canSend
-            ? tr("FormSubmit forwards your details to our business inbox. Please omit sensitive data.|FormSubmit leitet Ihre Angaben an unser Anfragepostfach weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées à notre boîte de réception. Évitez les données sensibles.|FormSubmit inoltra i dati alla nostra casella richieste. Evita dati sensibili.")
+            ? tr("Your details are sent securely to our inquiry inbox using Google’s email service. Please omit sensitive information.|Ihre Angaben werden über den E-Mail-Dienst von Google sicher an unser Anfragepostfach übermittelt. Bitte keine sensiblen Daten angeben.|Vos informations sont envoyées de manière sécurisée à notre messagerie via le service de Google. Évitez les données sensibles.|Le informazioni vengono inviate in modo sicuro tramite il servizio email di Google. Evita dati sensibili.")
             : tr("Review your project brief, then open it in your email app or download a copy. No details are sent automatically.|Prüfen Sie Ihre Anfrage und öffnen Sie diese in Ihrem E-Mail-Programm oder speichern Sie eine Kopie. Es wird nichts automatisch gesendet.|Vérifiez votre demande, puis ouvrez-la dans votre messagerie ou téléchargez une copie. Aucun envoi automatique.|Verifica la richiesta, poi aprila nell’app email o scarica una copia. Nessun invio automatico.")}
-          {canSend && <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer"> FormSubmit ↗</a>}
+          {canSend && <span> · <a href="#privacy">{tr("Privacy information|Datenschutz|Confidentialité|Privacy")}</a></span>}
         </p>
         {["review", "error", "busy"].includes(state) && (
           <div className="wide review">

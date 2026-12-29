@@ -1767,3 +1767,9 @@ footer .row h2 {color:#eff6fc;}
 .contact-address {display:flex;align-items:center;gap:14px;min-width:0;border:1px solid #d9e5ec;background:#fff;border-radius:14px;padding:15px 17px;color:#112329;}
 .footer-contact .contact-address {background:#122b3f;color:#f1f6f5;border-color:#2e495d;padding:10px 12px;border-radius:11px;}
 .footer-contact .contact-address small {color:#a4b8b5;}
+
+/* Contact form guidance and keyboard focus */
+.form-hint{margin:8px 0 0;color:#425466;font-size:.88rem;line-height:1.6;}
+form textarea::placeholder{color:#64748b;opacity:1;}
+form :is(input,select,textarea):focus-visible{outline:2px solid #79ae27;outline-offset:2px;}
+form [role=status] p{line-height:1.6;}
