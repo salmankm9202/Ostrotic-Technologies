@@ -172,6 +172,34 @@ function Logo() {
     </a>
   );
 }
+function ProjectBriefBuilder({ tr, lang, onPrepare }) {
+  const [kind, setKind] = useState(""), [phase, setPhase] = useState("new"), [goal, setGoal] = useState("efficiency");
+  const phases = {
+    new: [tr("New project|Neues Projekt|Nouveau projet|Nuovo progetto"), tr("Clarify scope and prototype the critical workflow.|Umfang klären und den wichtigsten Ablauf prototypisch entwickeln.|Clarifier le périmètre et prototyper le flux essentiel.|Definire l’ambito e prototipare il flusso principale.")],
+    improve: [tr("Improve existing software|Bestehende Software verbessern|Améliorer un logiciel|Migliorare un software"), tr("Review current architecture and identify the highest-impact improvements.|Bestehende Architektur prüfen und die wirksamsten Verbesserungen ermitteln.|Auditer l’architecture et identifier les améliorations les plus utiles.|Analizzare l’architettura e individuare i miglioramenti più utili.")],
+    integrate: [tr("Connect existing systems|Bestehende Systeme verbinden|Connecter des systèmes|Collegare sistemi esistenti"), tr("Map system interfaces, data flows and failure handling.|Schnittstellen, Datenflüsse und Fehlerbehandlung erfassen.|Cartographier les interfaces, flux et gestion des erreurs.|Mappare interfacce, flussi e gestione degli errori.")]
+  };
+  const goals = {
+    efficiency: [tr("Save time and reduce manual work|Zeit sparen und manuelle Arbeit reduzieren|Gagner du temps et réduire les tâches manuelles|Risparmiare tempo e ridurre il lavoro manuale"),tr("Identify repetitive tasks and define a measurable outcome.|Wiederkehrende Abläufe identifizieren und ein messbares Ergebnis definieren.|Identifier les tâches répétitives et définir un résultat mesurable.|Individuare attività ripetitive e definire un risultato misurabile.")],
+    quality: [tr("Improve reliability and quality|Zuverlässigkeit und Qualität verbessern|Améliorer la fiabilité et la qualité|Migliorare affidabilità e qualità"),tr("Define key quality risks and what successful validation looks like.|Qualitätsrisiken und Kriterien für eine erfolgreiche Validierung definieren.|Définir les risques qualité et les critères de validation.|Definire rischi di qualità e criteri di validazione.")],
+    experience: [tr("Improve customer or user experience|Kunden- oder Nutzererlebnis verbessern|Améliorer l’expérience utilisateur|Migliorare l’esperienza utente"),tr("Identify users, their key tasks and a simple acceptance checklist.|Nutzer, wichtigste Aufgaben und Abnahmekriterien erfassen.|Identifier les utilisateurs, leurs tâches et les critères d’acceptation.|Individuare utenti, attività chiave e criteri di accettazione.")],
+    data: [tr("Make better use of data|Daten besser nutzen|Mieux exploiter les données|Usare meglio i dati"),tr("Identify your data sources and the information users need.|Datenquellen und benötigte Informationen erfassen.|Identifier les sources et les informations nécessaires.|Individuare fonti e informazioni necessarie.")]
+  };
+  const chosen = kind === "" ? tr("Help choosing a service|Beratung zur Leistungswahl|Aide au choix du service|Aiuto nella scelta del servizio") : services[Number(kind)][lang].split("|")[0];
+  const suggested = kind === "" ? tr("Describe your challenge and we can identify a suitable technical approach.|Beschreiben Sie Ihre Aufgabe, damit wir einen passenden technischen Ansatz finden.|Décrivez votre besoin pour identifier une approche technique adaptée.|Descrivi il problema per individuare un approccio tecnico adatto.") : detail[Number(kind)][lang].split("|")[0];
+  const summary = [tr("Service|Leistung|Service|Servizio") + ": " + chosen, tr("Project stage|Projektphase|Phase du projet|Fase del progetto") + ": " + phases[phase][0], tr("Main goal|Hauptziel|Objectif principal|Obiettivo principale") + ": " + goals[goal][0], "", tr("Suggested discussion points|Vorschläge für das Erstgespräch|Points à discuter|Punti da discutere") + ": ", "• " + phases[phase][1], "• " + suggested, "• " + goals[goal][1], "", tr("Extra context (optional):|Weitere Angaben (optional):|Informations complémentaires (facultatif) :|Informazioni aggiuntive (facoltative):")].join("\n");
+  return <section className="wrap block brief-builder" aria-labelledby="brief-title">
+    <div className="brief-intro"><small><Layers size={17} aria-hidden="true"/>{tr("Project planner|Projektplaner|Planificateur de projet|Pianificatore del progetto")}</small><h2 id="brief-title">{tr("Start with a clear brief|Mit einem klaren Briefing starten|Commencer avec un brief clair|Inizia con un brief chiaro")}<em>.</em></h2><p>{tr("Tell us what you want to achieve. Get a tailored starting point for a conversation, without commitments or a fixed quote.|Was möchten Sie erreichen? Erstellen Sie eine passende Grundlage für unser Gespräch, unverbindlich und ohne Festpreisangebot.|Indiquez votre objectif. Obtenez une base de discussion personnalisée, sans engagement ni devis fixe.|Indica il tuo obiettivo. Ottieni una base di discussione su misura, senza impegno né preventivo fisso.")}</p><div className="brief-tag"><ShieldCheck size={16}/>{tr("No information is sent until you submit your inquiry.|Es werden keine Angaben gesendet, bis Sie Ihre Anfrage absenden.|Aucune information n’est envoyée avant l’envoi de votre demande.|Nessuna informazione viene inviata prima di inviare la richiesta.")}</div></div>
+    <div className="brief-panel"><div className="brief-fields">
+      <label>{tr("What do you need?|Was benötigen Sie?|De quoi avez-vous besoin ?|Di cosa hai bisogno?")}<select value={kind} onChange={e=>setKind(e.target.value)}><option value="">{tr("Not sure yet|Noch offen|À définir|Da definire")}</option>{services.map((service,i)=><option key={i} value={i}>{service[lang].split("|")[0]}</option>)}</select></label>
+      <label>{tr("Project stage|Projektphase|Phase du projet|Fase del progetto")}<select value={phase} onChange={e=>setPhase(e.target.value)}>{Object.entries(phases).map(([id,p])=><option key={id} value={id}>{p[0]}</option>)}</select></label>
+      <label>{tr("What matters most?|Was ist am wichtigsten?|Quelle est votre priorité ?|Qual è la priorità?")}<select value={goal} onChange={e=>setGoal(e.target.value)}>{Object.entries(goals).map(([id,g])=><option key={id} value={id}>{g[0]}</option>)}</select></label></div>
+      <div className="brief-preview" aria-live="polite"><small><CircleCheck size={16}/>{tr("Suggested starting points|Empfohlene Ansatzpunkte|Points de départ suggérés|Punti di partenza suggeriti")}</small><ul>{[phases[phase][1],suggested,goals[goal][1]].map((item,i)=><li key={i}><Check size={16} aria-hidden="true"/>{item}</li>)}</ul></div>
+      <a href="#contact" className="btn brief-cta" onClick={()=>onPrepare({kind,summary})}>{tr("Use this project brief|Briefing verwenden|Utiliser ce brief|Usa questo brief")}<ArrowUpRight size={18}/></a>
+    </div>
+  </section>;
+}
+
 function App() {
   const [lang, setLang] = useState(
     Math.max(
@@ -188,6 +216,8 @@ function App() {
     [service, choose] = useState(""),
     [scrolled, scroll] = useState(false);
   const [plan, prepare] = useState([]);
+  const [projectBrief, setProjectBrief] = useState("");
+  const useProjectBrief = ({kind,summary})=>{choose(kind);prepare([]);setProjectBrief(summary);};
   const [autoSlide, autoSet] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const touchStart = React.useRef(null);
   const moveSlide = (delta) => { autoSet(false); show(current => (current + delta + pics.length) % pics.length); };
@@ -531,6 +561,7 @@ function App() {
               <p className="section-lead">{tr("Practical engineering for new projects and existing systems, from an initial prototype to a maintained application.|Praxisnahe Entwicklung für neue Projekte und bestehende Systeme, vom Prototyp bis zur gewarteten Anwendung.|Une ingénierie concrète pour les nouveaux projets et les systèmes existants, du prototype à la maintenance.|Ingegneria concreta per nuovi progetti e sistemi esistenti, dal prototipo alla manutenzione.")}</p>
               {featuredCards}
             </section>
+            <ProjectBriefBuilder tr={tr} lang={lang} onPrepare={useProjectBrief} />
             <section className="wrap block example-section">
               <small>{tr("Solutions|Lösungen|Solutions|Soluzioni")}</small>
               <div className="row"><h2>{tr("Make everyday work easier|Den Arbeitsalltag erleichtern|Simplifier le travail quotidien|Semplifica il lavoro quotidiano")}<em>.</em></h2>{button(tr("Explore examples|Beispiele ansehen|Voir les exemples|Vedi gli esempi"),"work","link")}</div>
@@ -627,6 +658,7 @@ function App() {
                       href="#contact"
                       onClick={() => {
                         prepare([]);
+                        setProjectBrief("");
                         choose(String(id));
                       }}
                     >
@@ -708,7 +740,7 @@ function App() {
                     <p>{tr("Remote collaboration · Germany, Switzerland and beyond|Remote-Zusammenarbeit · Deutschland, Schweiz und weitere Länder|Collaboration à distance · Allemagne, Suisse et ailleurs|Collaborazione a distanza · Germania, Svizzera e oltre")}</p>
                   </aside>
                 </div>
-                <Inquiry {...{ tr, lang, service, choose, plan, prepare }} />
+                <Inquiry {...{ tr, lang, service, choose, plan, prepare, projectBrief, setProjectBrief }} />
               </div>
             )}
             {here === "privacy" && (
@@ -806,14 +838,14 @@ function InquirySuccess({ tr, formRef, onNew }) {
 function localDateString(now = new Date()) {
   return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
 }
-function Inquiry({ tr, lang, service, choose, plan, prepare }) {
+function Inquiry({ tr, lang, service, choose, plan, prepare, projectBrief, setProjectBrief }) {
   const [state, set] = useState(""),
     [draft, save] = useState("");
   const reviewing = ["review", "error", "busy"].includes(state);
   const formRef = React.useRef(null);
   const payloadRef = React.useRef(null), sendingRef = React.useRef(false);
   const [brief, update] = useState(() =>
-    plan
+    projectBrief || plan
       .map(
         (i) =>
           services[i][lang].split("|")[0] +
@@ -906,6 +938,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
     return <InquirySuccess tr={tr} formRef={formRef} onNew={() => {
       choose("");
       prepare([]);
+      setProjectBrief("");
       update("");
       save("");
       payloadRef.current = null;
