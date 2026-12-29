@@ -44,113 +44,18 @@ export const additions = [
   ],
 ];
 export function Careers({ tr }) {
-  const [area, set] = useState(0);
-  const filters = [
-    tr("All roles|Alle Rollen|Tous les postes|Tutti i ruoli"),
-    "Engineering",
-    "Design",
-    tr("Quality|Qualität|Qualité|Qualità"),
-  ];
-  const jobs = [
-    [
-      1,
-      "Full-stack Developer",
-      "C# · .NET · React · SQL",
-      tr(
-        "Build an order portal, define its API and write integration tests for the checkout flow.|Ein Auftragsportal mit API und Integrationstests für den Checkout entwickeln.|Créer un portail de commandes, son API et des tests du parcours de paiement.|Creare un portale ordini, le API e i test di integrazione per il pagamento.",
-      ),
-      tr(
-        "Experience with relational data and accessible forms.|Erfahrung mit relationalen Daten und zugänglichen Formularen.|Expérience des bases relationnelles et des formulaires accessibles.|Esperienza con dati relazionali e moduli accessibili.",
-      ),
-    ],
-    [
-      1,
-      "Data Engineer",
-      "Python · PostgreSQL · Docker",
-      tr(
-        "Build repeatable imports and flag missing records before they reach a reporting dashboard.|Importe automatisieren und fehlende Datensätze vor der Auswertung erkennen.|Automatiser les imports et repérer les données manquantes avant publication.|Automatizzare le importazioni e rilevare dati mancanti prima dei report.",
-      ),
-      tr(
-        "Comfort with SQL, schema migrations and automated checks.|SQL, Schemamigrationen und automatisierte Prüfungen.|Maîtrise de SQL, des migrations et des contrôles automatisés.|Conoscenza di SQL, migrazioni e controlli automatici.",
-      ),
-    ],
-    [
-      2,
-      "Product Designer",
-      "Figma · Prototyping · WCAG",
-      tr(
-        "Interview users and test a mobile booking prototype with people who use assistive technology.|Nutzer befragen und einen Buchungsprototyp mit assistiven Technologien testen.|Mener des entretiens et tester une réservation mobile avec des technologies d’assistance.|Intervistare utenti e testare prenotazioni mobili con tecnologie assistive.",
-      ),
-      tr(
-        "A portfolio showing how feedback changed a design.|Portfolio mit Beispielen für nutzerbasiertes Design.|Portfolio illustrant les effets des retours utilisateurs.|Portfolio che mostri come il feedback ha cambiato un progetto.",
-      ),
-    ],
-    [
-      3,
-      "QA Automation Engineer",
-      "Playwright · TypeScript · CI",
-      tr(
-        "Test account creation and recovery across devices and investigate intermittent CI failures.|Kontoerstellung und Wiederherstellung auf verschiedenen Geräten testen und CI-Fehler untersuchen.|Tester la création et la récupération de comptes et diagnostiquer les échecs CI.|Testare creazione e recupero degli account e diagnosticare errori CI.",
-      ),
-      tr(
-        "Experience with browser testing and reproducible bug reports.|Erfahrung mit Browsertests und reproduzierbaren Fehlerberichten.|Expérience en tests navigateur et rapports de bugs reproductibles.|Esperienza con test browser e segnalazioni riproducibili.",
-      ),
-    ],
-  ];
   return (
     <>
       <div className="join">
         <small>Ostrotic / {tr("Careers|Karriere|Carrières|Carriere")}</small>
-        <h1>
-          {tr("Work with us|Mit uns arbeiten|Nous rejoindre|Lavora con noi")}
-          <em>.</em>
-        </h1>
-        <p>
-          {tr(
-            "Meet the disciplines behind a software release, from the first sketch to the final test.|Entdecken Sie die Aufgaben vom ersten Entwurf bis zum letzten Test.|Découvrez les métiers du logiciel, du croquis au dernier test.|Scopri i ruoli nello sviluppo software, dalla bozza al test finale.",
-          )}
-        </p>
+        <h1>{tr("Unsolicited applications|Initiativbewerbungen|Candidatures spontanées|Candidature spontanee")}<em>.</em></h1>
+        <p>{tr("Interested in working with us? We welcome expressions of interest from people who share our approach to thoughtful software.|Interesse an einer Zusammenarbeit? Wir freuen uns über Initiativbewerbungen von Menschen, die unseren Ansatz teilen.|Envie de travailler avec nous ? Nous accueillons les candidatures spontanées de personnes qui partagent notre approche.|Vuoi lavorare con noi? Accogliamo candidature spontanee da chi condivide il nostro approccio.")}</p>
       </div>
       <section className="openings">
         <small>Zürich · Switzerland</small>
-        <h2>
-          {tr(
-            "Sample positions|Beispielstellen|Exemples de postes|Ruoli di esempio",
-          )}
-          <em>.</em>
-        </h2>
-        <p className="notice">
-          {tr(
-            "These roles are examples only. There are no open positions and applications are closed. Please do not send a CV.|Diese Stellen sind Beispiele. Aktuell gibt es keine offenen Stellen. Bitte keinen Lebenslauf senden.|Ces postes sont fictifs. Aucun recrutement en cours. Merci de ne pas envoyer de CV.|Questi ruoli sono esempi. Nessuna posizione aperta. Non inviare CV.",
-          )}
-        </p>
-        <div className="filters">
-          {filters.map((f, i) => (
-            <button key={i} aria-pressed={area === i} onClick={() => set(i)}>
-              {f} · {jobs.filter((j) => !i || j[0] === i).length}
-            </button>
-          ))}
-        </div>
-        {jobs
-          .filter((j) => !area || j[0] === area)
-          .map(([a, title, skills, task, fit]) => (
-            <details className="job" key={title}>
-              <summary>
-                <span>
-                  <small>
-                    {filters[a]} / {tr("Example|Beispiel|Exemple|Esempio")}
-                  </small>
-                  {title}
-                </span>
-                <Plus />
-              </summary>
-              <div>
-                <strong>{skills}</strong>
-                <p>{task}</p>
-                <p>{fit}</p>
-              </div>
-            </details>
-          ))}
+        <h2>{tr("Introduce yourself|Stellen Sie sich vor|Présentez-vous|Presentati")}<em>.</em></h2>
+        <p className="notice">{tr("No vacancies are currently advertised. Unsolicited applications are welcome; keep your introduction ready until our business contact channel is available.|Derzeit sind keine Stellen ausgeschrieben. Initiativbewerbungen sind willkommen; halten Sie Ihre Vorstellung bereit, bis unser Geschäftskontakt verfügbar ist.|Aucun poste n’est actuellement publié. Les candidatures spontanées sont les bienvenues; préparez votre présentation en attendant notre canal de contact professionnel.|Non ci sono posizioni pubblicate al momento. Le candidature spontanee sono benvenute; prepara la tua presentazione in attesa del canale di contatto aziendale.")}</p>
+        <a className="btn" href="#contact">{tr("Contact|Kontakt|Contact|Contatti")} <ArrowUpRight /></a>
       </section>
     </>
   );

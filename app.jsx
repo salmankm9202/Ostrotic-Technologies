@@ -40,7 +40,7 @@ import {
   questions,
   languages,
 } from "./copy";
-const email = window.OSTROTIC_EMAIL;
+const email = (window.OSTROTIC_EMAIL || "").trim();
 const num = (i) => "0" + (i + 1);
 import {
   MoveDown,
@@ -173,6 +173,13 @@ function App() {
     [service, choose] = useState(""),
     [scrolled, scroll] = useState(false);
   const [plan, prepare] = useState([]);
+  useEffect(() => {
+    // Load the remaining slides after the first scene has begun loading.
+    pics.forEach((name) => {
+      const img = new Image();
+      img.src = name + ".jpg";
+    });
+  }, []);
   const nav = {
     home: tr("Home|Start|Accueil|Home"),
     capabilities: tr("Services|Leistungen|Services|Servizi"),
@@ -397,6 +404,14 @@ function App() {
           <>
             <section
               className={"hero slide" + slide}
+              aria-roledescription="carousel"
+              aria-label={tr("Featured scenes|Highlights|Scènes à la une|Scene in evidenza")}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  show((current) => (current + (e.key === "ArrowRight" ? 1 : 2)) % pics.length);
+                }
+              }}
               onTouchStart={(e) => {
                 let t = e.touches[0];
                 e.currentTarget.dataset.start = [t.clientX, t.clientY].join(
@@ -404,8 +419,7 @@ function App() {
                 );
               }}
               onTouchEnd={(e) => {
-                const [x, y] = e.currentTarget.dataset.start
-                    .split(",")
+                const [x, y] = (e.currentTarget.dataset.start || "").split(",")
                     .map(Number),
                   t = e.changedTouches[0],
                   dx = t.clientX - x;
@@ -416,8 +430,10 @@ function App() {
               <img
                 key={slide}
                 className="back"
-                src={pics[slide] + ".webp"}
+                src={pics[slide] + ".jpg"}
                 alt=""
+                fetchPriority="high"
+                onError={(e) => { if (!e.currentTarget.src.endsWith(".webp")) e.currentTarget.src = pics[slide] + ".webp"; }}
               />
               <div className="wrap heroInner">
                 <div className="copy" key={slide} aria-live="polite">
@@ -478,7 +494,8 @@ function App() {
                       className="nextScene"
                       onClick={() => show((slide + 1) % 3)}
                     >
-                      <img src={pics[(slide + 1) % 3] + ".webp"} alt="" />
+                      <img src={pics[(slide + 1) % 3] + ".jpg"} alt=""
+                        onError={(e) => { if (!e.currentTarget.src.endsWith(".webp")) e.currentTarget.src = pics[(slide + 1) % 3] + ".webp"; }} />
                       <span>
                         {tr("Up next|Weiter|À suivre|Prossima")} / 0
                         {((slide + 1) % 3) + 1}
@@ -562,7 +579,7 @@ function App() {
               </h2>
               <span className="btn">
                 {tr(
-                  "Explore the roles|Rollen ansehen|Voir les métiers|Scopri i ruoli",
+                  "Unsolicited applications|Initiativbewerbungen|Candidatures spontanées|Candidature spontanee",
                 )}
                 <ArrowUpRight />
               </span>
@@ -686,7 +703,7 @@ function App() {
                     "Ostrotic Technologies is an independent Swiss technology brand. We design and engineer software for teams that need a better way to manage everyday work.|Ostrotic Technologies ist eine unabhängige Schweizer Technologiemarke. Wir entwickeln Software, die Teams im Arbeitsalltag unterstützt.|Ostrotic Technologies est une marque technologique suisse indépendante. Nous concevons des logiciels qui facilitent le travail quotidien.|Ostrotic Technologies è un marchio tecnologico svizzero indipendente. Creiamo software per facilitare il lavoro quotidiano.",
                   ),
                 )}
-                <img className="banner" src="city.webp" alt="" />
+                <img className="banner" src="city.jpg" alt="" />
                 <h2>
                   {tr(
                     "Our process|Unser Prozess|Notre méthode|Il nostro metodo",
@@ -720,10 +737,7 @@ function App() {
                       "Tell us what you want to build, who will use it and when you need it.|Was möchten Sie entwickeln, für wen und bis wann?|Que voulez-vous créer, pour qui et pour quand ?|Cosa vuoi creare, per chi ed entro quando?",
                     ),
                   )}
-                  <a className="link" href={"mailto:" + email}>
-                    {email}
-                    <ArrowUpRight size={17} />
-                  </a>
+                  <p className="muted-contact">{tr("Prepare your project brief below.|Erstellen Sie unten Ihre Projektanfrage.|Préparez votre demande ci-dessous.|Prepara la tua richiesta qui sotto.")}</p>
                   <LocationCard tr={tr} />
                 </div>
                 <Inquiry {...{ tr, lang, service, choose, plan, prepare }} />
@@ -735,17 +749,14 @@ function App() {
                   "Ostrotic / " + privacy,
                   privacy,
                   tr(
-                    "GitHub Pages hosts this site and may log technical access data such as your IP address. This site sets no advertising cookies. Language preferences are stored in the URL.|GitHub Pages hostet diese Website und kann IP-Adressen protokollieren. Keine Werbe-Cookies. Die Sprache steht in der URL.|GitHub Pages héberge ce site et peut enregistrer votre adresse IP. Aucun cookie publicitaire. La langue est dans l’URL.|GitHub Pages ospita questo sito e può registrare il tuo IP. Nessun cookie pubblicitario. La lingua è nell’URL.",
+                    "Our hosting providers may log technical access data such as your IP address. This site sets no advertising cookies. Language preferences are stored in the URL.|Unsere Hostinganbieter können IP-Adressen protokollieren. Keine Werbe-Cookies. Die Sprache steht in der URL.|Nos hébergeurs peuvent enregistrer votre adresse IP. Aucun cookie publicitaire. La langue est dans l’URL.|I nostri fornitori di hosting possono registrare il tuo IP. Nessun cookie pubblicitario. La lingua è nell’URL.",
                   ),
                 )}
-                <p>
-                  {tr(
-                    "The form sends your contact details and project brief through FormSubmit to our mailbox for a response. Alternatively, use your own email app. For access or deletion requests, contact us by email.|FormSubmit sendet Ihre Kontaktdaten und Projektangaben zur Beantwortung an uns. Alternativ nutzen Sie Ihr E-Mail-Programm. Auskunft und Löschung per E-Mail.|FormSubmit transmet vos coordonnées et votre projet pour une réponse. Vous pouvez utiliser votre messagerie. Demandez accès ou suppression par courriel.|FormSubmit invia i dati e il progetto per una risposta. Puoi usare la tua email. Richiedi accesso o cancellazione via email.",
-                  )}
-                </p>
+                <p>{email
+                  ? tr("When online delivery is enabled, FormSubmit forwards your inquiry to our business mailbox.|Bei aktivierter Online-Übermittlung leitet FormSubmit Ihre Anfrage an unser Geschäftspostfach weiter.|Si l’envoi en ligne est activé, FormSubmit transmet votre demande à notre boîte professionnelle.|Se l’invio online è attivo, FormSubmit inoltra la richiesta alla nostra casella aziendale.")
+                  : tr("The inquiry builder works locally. Your information is not transmitted; you can download your own brief.|Der Anfrage-Editor arbeitet lokal. Ihre Daten werden nicht übermittelt; Sie können Ihre Anfrage herunterladen.|Le formulaire fonctionne localement. Vos données ne sont pas envoyées; vous pouvez télécharger votre demande.|Il modulo funziona localmente. I dati non vengono trasmessi; puoi scaricare la richiesta.")}</p>
                 <br />
-                <a href={"mailto:" + email}>{email}</a> ·{" "}
-                <a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}
+                {email && <><a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}</>}
                 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
                   GitHub ↗
                 </a>
@@ -779,7 +790,7 @@ function App() {
               <MapPin size={18} />
               {address} ↗
             </a>
-            <a href={"mailto:" + email}>{email}</a>
+            <a href="#contact">{contact} <ArrowUpRight size={15} /></a>
           </div>
           <div className="foot">
             <Logo />
@@ -1160,7 +1171,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )
         .join("\n"),
     );
-    if (state === "error") return;
+    if (state === "error" || (!email && state === "review")) return;
     if (state !== "review") {
       set("review");
       return;
@@ -1308,16 +1319,10 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
           />
         </label>
         <p className="wide">
-          {tr(
-            "FormSubmit forwards your details to our inbox to respond to this inquiry. Please omit sensitive data.|FormSubmit leitet Ihre Daten zur Beantwortung an uns weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées pour répondre à votre demande. Évitez les données sensibles.|FormSubmit inoltra i dati per consentirci di rispondere. Evita dati sensibili.",
-          )}{" "}
-          <a
-            href="https://formsubmit.co/privacy.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            FormSubmit ↗
-          </a>
+          {email
+            ? tr("FormSubmit forwards your details to our business inbox. Please omit sensitive data.|FormSubmit leitet Ihre Angaben an unser Geschäftspostfach weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées à notre boîte professionnelle. Évitez les données sensibles.|FormSubmit inoltra i dati alla nostra casella aziendale. Evita dati sensibili.")
+            : tr("Online delivery is not available yet. Review and download your project brief; no data is sent.|Die Online-Übermittlung ist noch nicht verfügbar. Prüfen und laden Sie Ihre Anfrage herunter; es werden keine Daten gesendet.|L’envoi en ligne n’est pas encore disponible. Vérifiez et téléchargez votre demande; aucune donnée n’est envoyée.|L’invio online non è ancora disponibile. Verifica e scarica la tua richiesta; nessun dato viene inviato.")}
+          {email && <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer"> FormSubmit ↗</a>}
         </p>
         {["review", "error", "busy"].includes(state) && (
           <div className="wide review">
@@ -1335,7 +1340,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
               <ArrowLeft size={16} />
               {tr("Edit details|Angaben ändern|Modifier|Modifica")}
             </button>
-            <a
+            {email && <><a
               className="link"
               href={
                 "mailto:" +
@@ -1361,7 +1366,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
               }
             >
               Gmail ↗
-            </a>
+            </a></>}
             <a
               className="link"
               download="Ostrotic.txt"
@@ -1375,8 +1380,8 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )}
         <button
           className="btn wide"
-          hidden={state === "error"}
-          disabled={state === "error"}
+          hidden={state === "error" || (!email && reviewing)}
+          disabled={state === "error" || (!email && reviewing)}
         >
           {state === "busy"
             ? "…"
