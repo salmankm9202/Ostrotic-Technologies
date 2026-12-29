@@ -744,6 +744,41 @@ function App() {
     </>
   );
 }
+function InquirySuccess({ tr, formRef, onNew }) {
+  const dialogRef = React.useRef(null);
+  const closeRef = React.useRef(null);
+  const newRef = React.useRef(null);
+  const heading = tr("Message sent successfully!|Nachricht erfolgreich gesendet!|Message envoyé avec succès !|Messaggio inviato con successo!");
+  const message = tr("Thank you for getting in touch. We’ve received your inquiry and will get back to you shortly.|Vielen Dank für Ihre Nachricht. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen.|Merci de nous avoir contactés. Nous avons reçu votre demande et vous répondrons prochainement.|Grazie per averci contattato. Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.");
+  const closeLabel = tr("Close|Schließen|Fermer|Chiudi");
+  useEffect(() => {
+    const el = dialogRef.current;
+    // This component only mounts after the server confirms delivery.
+    if (el && typeof el.showModal === "function" && !el.open) {
+      el.showModal();
+      closeRef.current?.focus({ preventScroll: true });
+    }
+    return () => {
+      if (el?.open) el.close();
+    };
+  }, []);
+  return (
+    <div className="inquiry-success-card" ref={formRef} role="status">
+      <span className="inquiry-success-icon"><Check size={31} aria-hidden="true"/></span>
+      <h3>{heading}</h3>
+      <p>{message}</p>
+      <button className="btn" ref={newRef} onClick={onNew}>{tr("New inquiry|Neue Anfrage|Nouvelle demande|Nuova richiesta")}<ArrowUpRight size={18}/></button>
+      <dialog className="inquiry-success-dialog" ref={dialogRef} aria-labelledby="inquiry-confirm-title" aria-describedby="inquiry-confirm-description" onClose={() => requestAnimationFrame(() => newRef.current?.focus({ preventScroll: true }))}>
+        <button type="button" className="inquiry-dialog-close" aria-label={closeLabel} onClick={() => dialogRef.current?.close()}><X size={21} aria-hidden="true"/></button>
+        <span className="inquiry-success-icon"><Check size={37} aria-hidden="true"/></span>
+        <p className="inquiry-confirm-kicker">{tr("INQUIRY RECEIVED|ANFRAGE ERHALTEN|DEMANDE REÇUE|RICHIESTA RICEVUTA")}</p>
+        <h2 id="inquiry-confirm-title">{heading}</h2>
+        <p id="inquiry-confirm-description">{message}</p>
+        <button type="button" className="btn inquiry-confirm-button" ref={closeRef} onClick={() => dialogRef.current?.close()}>{tr("Done|Fertig|Terminé|Fatto")}<Check size={18} aria-hidden="true"/></button>
+      </dialog>
+    </div>
+  );
+}
 function Inquiry({ tr, lang, service, choose, plan, prepare }) {
   const [state, set] = useState(""),
     [draft, save] = useState("");
@@ -831,28 +866,13 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
     }
   }
   if (state === "sent")
-    return (
-      <div ref={formRef} role="status" style={{ scrollMarginTop: 120 }}>
-        <Check />
-        <h3>
-          {tr(
-            "Inquiry submitted|Anfrage übermittelt|Demande envoyée|Richiesta inviata",
-          )}
-        </h3>
-        <p>{tr("Thank you. Your project details were delivered to our inquiry inbox. We will reply to the email address you provided.|Vielen Dank. Ihre Projektdetails wurden an unser Anfragepostfach übermittelt. Wir antworten an die angegebene E-Mail-Adresse.|Merci. Votre demande a été transmise à notre messagerie. Nous répondrons à l’adresse indiquée.|Grazie. La richiesta è stata trasmessa alla nostra casella. Risponderemo all’indirizzo indicato.")}</p>
-        <button
-          className="btn"
-          onClick={() => {
-            choose("");
-            prepare([]);
-            update("");
-            set("");
-          }}
-        >
-          {tr("New inquiry|Neue Anfrage|Nouvelle demande|Nuova richiesta")}
-        </button>
-      </div>
-    );
+    return <InquirySuccess tr={tr} formRef={formRef} onNew={() => {
+      choose("");
+      prepare([]);
+      update("");
+      save("");
+      set("");
+    }} />;
   return (
     <form
       ref={formRef}

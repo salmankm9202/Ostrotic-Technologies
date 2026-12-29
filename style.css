@@ -1773,3 +1773,19 @@ footer .row h2 {color:#eff6fc;}
 form textarea::placeholder{color:#64748b;opacity:1;}
 form :is(input,select,textarea):focus-visible{outline:2px solid #79ae27;outline-offset:2px;}
 form [role=status] p{line-height:1.6;}
+
+/* Accessible confirmation dialog: only mounted after a confirmed inquiry. */
+.inquiry-success-card {align-self:start;scroll-margin-top:120px;background:#fff;border:1px solid #d7e4ed;border-radius:20px;padding:clamp(26px,4vw,48px);box-shadow:0 18px 48px #183a5010;}
+.inquiry-success-card h3 {font-size:clamp(1.45rem,3vw,2rem);margin:20px 0 12px;line-height:1.15;}
+.inquiry-success-card p {color:#425466;line-height:1.65;margin:0 0 25px;}
+.inquiry-success-icon {width:72px;height:72px;display:grid;place-items:center;background:#ebf8d8;color:#426e10;border:1px solid #d4eeaa;border-radius:50%;flex:none;}
+.inquiry-success-dialog {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid #d7e4ed;border-radius:22px;background:#fff;color:#101d2a;padding:44px 32px 32px;text-align:center;box-shadow:0 28px 100px #06182760;}
+.inquiry-success-dialog::backdrop {background:#071521bf;backdrop-filter:blur(5px);}
+.inquiry-success-dialog .inquiry-success-icon {width:84px;height:84px;margin:0 auto 24px;}
+.inquiry-dialog-close {position:absolute;top:15px;right:15px;width:42px;height:42px;border:1px solid #e0e8ec;border-radius:50%;display:grid;place-items:center;color:#203348;background:#f4f7f8;cursor:pointer;}
+.inquiry-confirm-kicker {font-family:ui-monospace,monospace;font-size:.72rem!important;letter-spacing:.12em;font-weight:700;color:#426e10!important;margin:0 0 9px!important;}
+.inquiry-success-dialog h2 {font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.04em;}
+.inquiry-success-dialog #inquiry-confirm-description {font-size:1rem;line-height:1.65;color:#425466;margin:0 auto 25px;max-width:34ch;}
+.inquiry-confirm-button {width:100%;justify-content:center;min-height:51px;gap:12px;}
+.inquiry-success-dialog button:focus-visible {outline:2px solid #426e10;outline-offset:4px;}
+@media (max-width:480px){.inquiry-success-dialog {padding:36px 22px 25px;border-radius:17px;}.inquiry-success-dialog .inquiry-success-icon {width:69px;height:69px;margin-bottom:18px;}}
