@@ -1,2 +1,2 @@
-// Configure a dedicated business inquiry inbox before enabling online delivery.
-window.OSTROTIC_EMAIL = "";
+// Online delivery remains disabled until the provider test confirms it.
+window.OSTROTIC_INQUIRY_ENABLED = false;

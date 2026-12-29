@@ -27,9 +27,9 @@ import {
 import {
   siReact,
   siTypescript,
-  siNodedotjs,
   siPython,
-  siFigma,
+  siDotnet,
+  siGit,
   siPostgresql,
 } from "simple-icons";
 import {
@@ -40,7 +40,7 @@ import {
   questions,
   languages,
 } from "./copy";
-const email = (window.OSTROTIC_EMAIL || "").trim();
+const canSend = window.OSTROTIC_INQUIRY_ENABLED === true;
 const num = (i) => "0" + (i + 1);
 import {
   MoveDown,
@@ -129,22 +129,22 @@ for (const [path, icon, tools, ...translations] of additions) {
 const pics = ["prism", "studio", "pass"];
 const heads = [
   [
-    "Software built/for real life",
-    "Software für/den Alltag",
-    "Des logiciels/pour la vraie vie",
-    "Software per/la vita reale",
+    "Custom software/for your business",
+    "Individuelle Software/für Ihr Unternehmen",
+    "Des logiciels/pour votre activité",
+    "Software su misura/per la tua azienda",
   ],
   [
-    "Systems that/work together",
-    "Vernetzte/Systeme",
-    "Des systèmes/qui coopèrent",
-    "Sistemi che/collaborano",
+    "Connect your tools./Automate your work",
+    "Systeme verbinden./Arbeit automatisieren",
+    "Connectez vos outils./Automatisez vos tâches",
+    "Collega i tuoi strumenti./Automatizza il lavoro",
   ],
   [
-    "Design with/direction",
-    "Design mit/Richtung",
-    "Le design/avec intention",
-    "Design con/una direzione",
+    "Turn ideas/into reliable products",
+    "Von der Idee/zum Produkt",
+    "Des idées/aux produits fiables",
+    "Dalle idee/a prodotti affidabili",
   ],
 ];
 function Logo() {
@@ -183,7 +183,7 @@ function App() {
   const nav = {
     home: tr("Home|Start|Accueil|Home"),
     capabilities: tr("Services|Leistungen|Services|Servizi"),
-    work: tr("Work|Projekte|Projets|Progetti"),
+    work: tr("Solutions|Lösungen|Solutions|Soluzioni"),
     approach: tr("About|Über uns|Studio|Studio"),
     careers: tr("Careers|Karriere|Carrières|Carriere"),
     faq: "FAQ",
@@ -196,13 +196,12 @@ function App() {
   const labels = {
     ...nav,
     contact,
-    product: "QuickFix",
     privacy,
     ...Object.fromEntries(
       paths.map((p, i) => [p, services[i][lang].split("|")[0]]),
     ),
   };
-  const here = Object.hasOwn(labels, page) ? page : "home",
+  const here = page === "product" ? "work" : Object.hasOwn(labels, page) ? page : "home",
     home = here === "home",
     id = paths.indexOf(here);
   useEffect(() => {
@@ -229,7 +228,7 @@ function App() {
     document.title =
       (home
         ? tr(
-            "Swiss software studio|Schweizer Softwarestudio|Studio logiciel suisse|Studio software svizzero",
+            "Software development studio|Studio für Softwareentwicklung|Studio de développement logiciel|Studio di sviluppo software",
           )
         : labels[here]) + " — Ostrotic Technologies";
   }, [here, lang]);
@@ -294,63 +293,29 @@ function App() {
       })}
     </div>
   );
-  const work = (
-    <section className="feature">
-      <div>
-        <small>
-          {tr(
-            "Product in development|Produkt in Entwicklung|Produit en développement|Prodotto in sviluppo",
-          )}
-        </small>
-        <h2>
-          QuickFix
-          <br />
-          Switzerland<em>.</em>
-        </h2>
-        <p>
-          {tr(
-            "A local marketplace for home repairs. Try a sample request, compare offers and pick a time.|Ein Marktplatz für Reparaturen. Testen Sie eine Anfrage, vergleichen Sie Angebote und wählen Sie einen Termin.|Une plateforme de dépannage. Simulez une demande, comparez les offres et choisissez un horaire.|Un mercato di riparazioni. Simula una richiesta, confronta le offerte e scegli un orario.",
-          )}
-        </p>
-        {button(
-          tr("Try the demo|Demo testen|Essayer la démo|Prova la demo"),
-          "product",
-        )}
-      </div>
-      <a href="#product" className="screen">
-        <div>
-          <strong>
-            QuickFix<em>.</em>
-          </strong>
-          <Wrench />
-          <h3>{tr("Plumbing|Sanitär|Plomberie|Idraulica")}</h3>
-          <p>Zürich · 8001</p>
-          <span>
-            09:00 — 10:00 <CircleCheck />
-          </span>
-          <span>
-            CHF 120 <ArrowRight />
-          </span>
-        </div>
-      </a>
-    </section>
-  );
+  const featured = ["software","web","integrations","data","quality","support"];
+  const featuredCards = <div className="cards featured-cards">{featured.map(key => {
+    const i = paths.indexOf(key), Icon = icons[i];
+    return <a key={key} href={"#"+key}><Icon size={28}/><ArrowUpRight size={19}/><h3>{labels[key]}</h3><p>{services[i][lang].split("|")[1]}</p></a>;
+  })}</div>;
+  const examples = [
+    [Layers, "software", tr("Business workflow automation|Automatisierung von Geschäftsabläufen|Automatisation des processus|Automazione dei processi"), tr("Replace repetitive spreadsheet updates with a central application, validation rules and exportable reports.|Ersetzen Sie wiederkehrende Tabellenarbeit durch eine zentrale Anwendung mit Prüfregeln und Berichten.|Remplacez les opérations répétitives sur tableur par une application centralisée, avec des validations et des rapports.|Sostituisci le operazioni ripetitive sui fogli di calcolo con un'applicazione, controlli e report.")],
+    [Database, "integrations", tr("API and data integration|API- und Datenintegration|Intégration API et données|Integrazione API e dati"), tr("Connect business applications and databases so records stay consistent, traceable and easy to report on.|Verbinden Sie Geschäftsanwendungen und Datenbanken für konsistente, nachvollziehbare Daten und Berichte.|Reliez vos applications et bases de données pour des informations cohérentes et traçables.|Collega applicazioni e database per dati coerenti e tracciabili.")],
+    [ShieldCheck, "quality", tr("Software testing and validation|Softwaretests und Validierung|Tests et validation logiciel|Test e validazione software"), tr("Automate checks for critical workflows, collect test results and make release decisions with clearer evidence.|Automatisieren Sie kritische Tests, sammeln Sie Ergebnisse und verbessern Sie Release-Entscheidungen.|Automatisez les tests essentiels, collectez les résultats et fiabilisez les décisions de livraison.|Automatizza i test critici, raccogli i risultati e migliora le decisioni di rilascio.")]
+  ];
+  const work = <div className="cards example-cards">{examples.map(([Icon,key,title,desc]) => <a key={key} href={"#"+key}><Icon size={28}/><ArrowUpRight size={19}/><small>{tr("Illustrative use case|Beispielhafter Einsatz|Exemple illustratif|Esempio illustrativo")}</small><h3>{title}</h3><p>{desc}</p></a>)}</div>;
   return (
     <>
       <header className={!home || scrolled || menu ? "solid" : ""}>
         <div className="wrap bar">
           <Logo />
           <nav className={menu ? "open" : ""} onClick={() => toggle(false)}>
-            {Object.entries(nav).map(([k, v]) => (
+            {Object.entries(nav).filter(([k]) => k !== "faq").map(([k, v]) => (
               <a
                 key={k}
                 href={"#" + k}
                 aria-current={
-                  (id >= 0
-                    ? "capabilities"
-                    : here === "product"
-                      ? "work"
-                      : here) === k
+                  (id >= 0 ? "capabilities" : here) === k
                     ? "page"
                     : undefined
                 }
@@ -440,13 +405,13 @@ function App() {
                   <small>
                     <i />
                     {tr(
-                      "Swiss software studio|Schweizer Softwarestudio|Studio logiciel suisse|Studio software svizzero",
+                      "Software development studio|Studio für Softwareentwicklung|Studio de développement logiciel|Studio di sviluppo software",
                     )}
                   </small>
                   <h1>
                     {heads[slide][lang].split("/")[0]}
                     <br />
-                    <i>{heads[slide][lang].split("/")[1]}</i>
+                    <span className="hero-accent">{heads[slide][lang].split("/")[1]}</span>
                     <em>.</em>
                   </h1>
                   <p>{descriptions[slide][lang]}</p>
@@ -475,33 +440,7 @@ function App() {
                     ))}
                     03
                   </div>
-                  <button
-                    className="down"
-                    onClick={() =>
-                      document.querySelector(".services").scrollIntoView({
-                        behavior: matchMedia("(prefers-reduced-motion: reduce)")
-                          .matches
-                          ? "instant"
-                          : "smooth",
-                      })
-                    }
-                  >
-                    <MoveDown size={17} />
-                    {tr("Scroll to explore|Weiter scrollen|Défiler|Scorri")}
-                  </button>
                   <div>
-                    <button
-                      className="nextScene"
-                      onClick={() => show((slide + 1) % 3)}
-                    >
-                      <img src={pics[(slide + 1) % 3] + ".jpg"} alt=""
-                        onError={(e) => { if (!e.currentTarget.src.endsWith(".webp")) e.currentTarget.src = pics[(slide + 1) % 3] + ".webp"; }} />
-                      <span>
-                        {tr("Up next|Weiter|À suivre|Prossima")} / 0
-                        {((slide + 1) % 3) + 1}
-                        <b>{heads[(slide + 1) % 3][lang].replace("/", " ")}.</b>
-                      </span>
-                    </button>
                     {[-1, 1].map((n) => (
                       <button
                         className="circle"
@@ -520,14 +459,14 @@ function App() {
                 </div>
               </div>
             </section>
-            <div className="stack">
+            <div className="stack" aria-label={tr("Technology capabilities|Technologien|Technologies|Tecnologie")}>
               {[
+                siDotnet,
                 siReact,
                 siTypescript,
-                siNodedotjs,
                 siPython,
                 siPostgresql,
-                siFigma,
+                siGit,
               ].map((s) => (
                 <span key={s.title}>
                   <svg width="25" viewBox="0 0 24 24">
@@ -554,10 +493,14 @@ function App() {
                   "link",
                 )}
               </div>
-              <Planner {...{ tr, lang, labels, choose, prepare }} />
+              <p className="section-lead">{tr("Practical engineering for new projects and existing systems, from an initial prototype to a maintained application.|Praxisnahe Entwicklung für neue Projekte und bestehende Systeme, vom Prototyp bis zur gewarteten Anwendung.|Une ingénierie concrète pour les nouveaux projets et les systèmes existants, du prototype à la maintenance.|Ingegneria concreta per nuovi progetti e sistemi esistenti, dal prototipo alla manutenzione.")}</p>
+              {featuredCards}
             </section>
-            <div className="wrap">{work}</div>
-            <Industries tr={tr} />
+            <section className="wrap block example-section">
+              <small>{tr("Solutions|Lösungen|Solutions|Soluzioni")}</small>
+              <div className="row"><h2>{tr("Make everyday work easier|Den Arbeitsalltag erleichtern|Simplifier le travail quotidien|Semplifica il lavoro quotidiano")}<em>.</em></h2>{button(tr("Explore examples|Beispiele ansehen|Voir les exemples|Vedi gli esempi"),"work","link")}</div>
+              {work}
+            </section>
             <section className="wrap block approachHome">
               <small>{nav.approach}</small>
               <div className="row">
@@ -571,23 +514,8 @@ function App() {
               </div>
               {process}
             </section>
-            <a href="#careers" className="wrap join teaser">
-              <small>{nav.careers}</small>
-              <h2>
-                {tr("Inside Ostrotic|Bei Ostrotic|Chez Ostrotic|In Ostrotic")}
-                <em>.</em>
-              </h2>
-              <span className="btn">
-                {tr(
-                  "Unsolicited applications|Initiativbewerbungen|Candidatures spontanées|Candidature spontanee",
-                )}
-                <ArrowUpRight />
-              </span>
-            </a>
-            <section className="wrap block split">
-              <h2>
-                FAQ<em>.</em>
-              </h2>
+            <section className="wrap block compact-faq">
+              <div className="row"><h2>{tr("Questions before starting|Fragen vor dem Start|Questions avant de commencer|Domande prima di iniziare")}<em>.</em></h2>{button("FAQ","faq","link")}</div>
               {faq}
             </section>
           </>
@@ -647,7 +575,7 @@ function App() {
                         tr(
                           "Multilingual service website|Mehrsprachige Website|Site multilingue|Sito multilingue",
                         ),
-                        "QuickFix Switzerland",
+                        tr("Mobile service request concept|Mobiles Serviceanfrage-Konzept|Concept de demande mobile|Concetto di richiesta mobile"),
                         tr(
                           "Payment reconciliation API|API für Zahlungsabgleich|API de rapprochement|API di riconciliazione",
                         ),
@@ -684,26 +612,25 @@ function App() {
               <>
                 {top(
                   "Ostrotic / " + nav.work,
-                  tr("Product lab|Produktlabor|Laboratoire|Laboratorio"),
+                  tr("Solution examples|Lösungsbeispiele|Exemples de solutions|Esempi di soluzioni"),
                   tr(
-                    "Explore our own product concept and two interactive engineering tools. The examples use sample data.|Entdecken Sie unser Konzept und zwei interaktive Werkzeuge mit Beispieldaten.|Explorez notre concept et deux outils interactifs avec des données fictives.|Esplora il nostro progetto e due strumenti interattivi con dati di esempio.",
+                    "Explore practical ways software can solve business problems. These are illustrative concepts, not claimed client projects.|Entdecken Sie praktische Softwarelösungen. Dies sind illustrative Konzepte, keine Referenzprojekte.|Découvrez comment le logiciel peut résoudre des problèmes concrets. Ces concepts sont illustratifs, pas des références clients.|Scopri come il software può risolvere problemi concreti. Sono esempi illustrativi, non progetti per clienti.",
                   ),
                 )}
                 {work}
-                <Tools tr={tr} />
+                <section className="block"><Delivery tr={tr} /></section>
               </>
             )}
-            {here === "product" && <Quick tr={tr} />}
             {here === "approach" && (
               <>
                 {top(
                   "Ostrotic / " + nav.approach,
                   tr("Our studio|Unser Studio|Notre studio|Il nostro studio"),
                   tr(
-                    "Ostrotic Technologies is an independent Swiss technology brand. We design and engineer software for teams that need a better way to manage everyday work.|Ostrotic Technologies ist eine unabhängige Schweizer Technologiemarke. Wir entwickeln Software, die Teams im Arbeitsalltag unterstützt.|Ostrotic Technologies est une marque technologique suisse indépendante. Nous concevons des logiciels qui facilitent le travail quotidien.|Ostrotic Technologies è un marchio tecnologico svizzero indipendente. Creiamo software per facilitare il lavoro quotidiano.",
+                    "Ostrotic Technologies is an independent software development studio focused on business applications, data integration and reliable delivery. We welcome projects from businesses in Germany, Switzerland and beyond.|Ostrotic Technologies ist ein unabhängiges Softwarestudio für Geschäftsanwendungen, Datenintegration und zuverlässige Umsetzung. Wir unterstützen Projekte in Deutschland, der Schweiz und darüber hinaus.|Ostrotic Technologies est un studio indépendant spécialisé dans les applications métier, l’intégration de données et la livraison fiable. Nous accueillons des projets en Allemagne, en Suisse et ailleurs.|Ostrotic Technologies è uno studio indipendente specializzato in applicazioni aziendali, integrazione dati e consegna affidabile. Accogliamo progetti in Germania, Svizzera e oltre.",
                   ),
                 )}
-                <img className="banner" src="city.jpg" alt="" />
+                <img className="banner" src="studio.jpg" alt="" loading="lazy" />
                 <h2>
                   {tr(
                     "Our process|Unser Prozess|Notre méthode|Il nostro metodo",
@@ -737,8 +664,12 @@ function App() {
                       "Tell us what you want to build, who will use it and when you need it.|Was möchten Sie entwickeln, für wen und bis wann?|Que voulez-vous créer, pour qui et pour quand ?|Cosa vuoi creare, per chi ed entro quando?",
                     ),
                   )}
-                  <p className="muted-contact">{tr("Prepare your project brief below.|Erstellen Sie unten Ihre Projektanfrage.|Préparez votre demande ci-dessous.|Prepara la tua richiesta qui sotto.")}</p>
-                  <LocationCard tr={tr} />
+                  <p className="muted-contact">{tr("Tell us about your needs, even if your scope and budget are not final.|Beschreiben Sie Ihre Anforderungen, auch wenn Umfang und Budget noch offen sind.|Décrivez vos besoins, même si le périmètre et le budget restent à définir.|Descrivi le tue esigenze, anche se progetto e budget non sono definitivi.")}</p>
+                  <aside className="contact-summary">
+                    <h3>{tr("What to include|Was Sie angeben können|Ce qu’il faut inclure|Cosa includere")}</h3>
+                    {[tr("Your business challenge or existing system|Ihre Aufgabe oder Ihr bestehendes System|Votre besoin ou système existant|Il tuo problema o sistema esistente"),tr("The desired result|Das gewünschte Ergebnis|Le résultat souhaité|Il risultato desiderato"),tr("Your preferred timeline and budget|Ihr Zeitrahmen und Budget|Vos délais et votre budget|Tempi e budget")].map(t=><div className="line" key={t}><Check size={18}/><span>{t}</span></div>)}
+                    <p>{tr("Remote collaboration · Germany, Switzerland and beyond|Remote-Zusammenarbeit · Deutschland, Schweiz und weitere Länder|Collaboration à distance · Allemagne, Suisse et ailleurs|Collaborazione a distanza · Germania, Svizzera e oltre")}</p>
+                  </aside>
                 </div>
                 <Inquiry {...{ tr, lang, service, choose, plan, prepare }} />
               </div>
@@ -752,11 +683,11 @@ function App() {
                     "Our hosting providers may log technical access data such as your IP address. This site sets no advertising cookies. Language preferences are stored in the URL.|Unsere Hostinganbieter können IP-Adressen protokollieren. Keine Werbe-Cookies. Die Sprache steht in der URL.|Nos hébergeurs peuvent enregistrer votre adresse IP. Aucun cookie publicitaire. La langue est dans l’URL.|I nostri fornitori di hosting possono registrare il tuo IP. Nessun cookie pubblicitario. La lingua è nell’URL.",
                   ),
                 )}
-                <p>{email
-                  ? tr("When online delivery is enabled, FormSubmit forwards your inquiry to our business mailbox.|Bei aktivierter Online-Übermittlung leitet FormSubmit Ihre Anfrage an unser Geschäftspostfach weiter.|Si l’envoi en ligne est activé, FormSubmit transmet votre demande à notre boîte professionnelle.|Se l’invio online è attivo, FormSubmit inoltra la richiesta alla nostra casella aziendale.")
+                <p>{canSend
+                  ? tr("When online delivery is enabled, FormSubmit forwards your inquiry to our inquiry inbox.|Bei aktivierter Online-Übermittlung leitet FormSubmit Ihre Anfrage an unser Anfragepostfach weiter.|Si l’envoi en ligne est activé, FormSubmit transmet votre demande à notre boîte de réception.|Se l’invio online è attivo, FormSubmit inoltra la richiesta alla nostra casella richieste.")
                   : tr("The inquiry builder works locally. Your information is not transmitted; you can download your own brief.|Der Anfrage-Editor arbeitet lokal. Ihre Daten werden nicht übermittelt; Sie können Ihre Anfrage herunterladen.|Le formulaire fonctionne localement. Vos données ne sont pas envoyées; vous pouvez télécharger votre demande.|Il modulo funziona localmente. I dati non vengono trasmessi; puoi scaricare la richiesta.")}</p>
                 <br />
-                {email && <><a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}</>}
+                {canSend && <><a href="https://formsubmit.co/privacy.pdf">FormSubmit ↗</a> ·{" "}</>}
                 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
                   GitHub ↗
                 </a>
@@ -777,21 +708,6 @@ function App() {
               {button(start, "contact")}
             </div>
           )}
-          <div className="directory">
-            {paths.map((p, i) => (
-              <a key={p} href={"#" + p}>
-                {labels[p]}
-                <ArrowUpRight size={15} />
-              </a>
-            ))}
-          </div>
-          <div className="office">
-            <a href={directions} target="_blank" rel="noreferrer">
-              <MapPin size={18} />
-              {address} ↗
-            </a>
-            <a href="#contact">{contact} <ArrowUpRight size={15} /></a>
-          </div>
           <div className="foot">
             <Logo />
             {Object.entries({ ...nav, contact, privacy }).map(([k, v]) => (
@@ -806,314 +722,12 @@ function App() {
           <p>
             © {new Date().getFullYear()} Ostrotic Technologies ·{" "}
             {tr(
-              "Independent brand. Legal registration pending.|Unabhängige Marke. Eintragung ausstehend.|Marque indépendante. Enregistrement en attente.|Marchio indipendente. Registrazione in corso.",
+              "Independent studio · Business registration pending|Unabhängiges Studio · Gewerbliche Registrierung ausstehend|Studio indépendant · Enregistrement en attente|Studio indipendente · Registrazione in corso",
             )}
           </p>
         </div>
       </footer>
     </>
-  );
-}
-function Quick({ tr }) {
-  const [n, next] = useState(0),
-    [kind, select] = useState(0),
-    [offer, pick] = useState(0),
-    [slot, book] = useState(0);
-  const types = tr(
-    "Plumbing,Electrical,Painting|Sanitär,Elektro,Maler|Plomberie,Électricité,Peinture|Idraulica,Elettricità,Pittura",
-  ).split(",");
-  const times = ["09:00 – 10:00", "14:00 – 15:00", "16:00 – 17:00"],
-    prices = [120, 165, 230];
-  const offers = [0, 1, 2].map(
-    (i) =>
-      String.fromCharCode(65 + i) +
-      " · CHF " +
-      (prices[kind] + i * 25) +
-      " · " +
-      (2 + i) +
-      " h",
-  );
-  const titles = tr(
-    "Choose a task,Compare offers,Choose a time,Demo complete|Aufgabe wählen,Angebote vergleichen,Zeit wählen,Demo abgeschlossen|Choisir une tâche,Comparer les devis,Choisir un horaire,Démo terminée|Scegli attività,Confronta offerte,Scegli orario,Demo completata",
-  ).split(",");
-  return (
-    <div className="split">
-      <div className="intro">
-        <small>Demo / Zürich</small>
-        <h1>
-          QuickFix Switzerland<em>.</em>
-        </h1>
-        <p>
-          {tr(
-            "An independent home services marketplace in development. Explore the customer journey with fictional quotes. No real reservation is made.|Ein Marktplatz für lokale Handwerker in Entwicklung. Alle Angebote sind fiktiv. Keine echte Buchung.|Une plateforme de services à domicile en développement. Devis fictifs, aucune réservation réelle.|Una piattaforma in sviluppo per servizi a domicilio. Preventivi fittizi, nessuna prenotazione reale.",
-          )}
-        </p>
-        <a className="link" href="#work">
-          <ArrowLeft />
-          {tr("Back|Zurück|Retour|Indietro")}
-        </a>
-      </div>
-      <aside>
-        <small>0{n + 1} / 04</small>
-        <h3 aria-live="polite">{titles[n]}</h3>
-        {n < 3 ? (
-          [types, offers, times][n].map((v, i) => (
-            <button
-              key={v}
-              className="line"
-              aria-pressed={[kind, offer, slot][n] === i}
-              onClick={() => [select, pick, book][n](i)}
-            >
-              {v}
-              {[kind, offer, slot][n] === i && <Check />}
-            </button>
-          ))
-        ) : (
-          <p>
-            {types[kind]}
-            <br />
-            {offers[offer]}
-            <br />
-            {times[slot]}
-          </p>
-        )}
-        <div className="buttons">
-          {n > 0 && n < 3 && (
-            <button aria-label="Back" onClick={() => next(n - 1)}>
-              <ArrowLeft />
-            </button>
-          )}
-          <button
-            className="btn"
-            onClick={() => {
-              next((n + 1) % 4);
-              if (n === 3) {
-                select(0);
-                pick(0);
-                book(0);
-              }
-            }}
-          >
-            {n === 3
-              ? tr("Restart|Neustart|Rejouer|Riprova")
-              : tr("Continue|Weiter|Continuer|Continua")}
-            <ArrowRight />
-          </button>
-        </div>
-      </aside>
-    </div>
-  );
-}
-function Tools({ tr }) {
-  const [team, size] = useState(3),
-    [days, time] = useState(10),
-    [tests, update] = useState([true, true, false, false]);
-  return (
-    <section className="tools">
-      <aside>
-        <CalendarDays />
-        <h3>
-          {tr(
-            "Sprint planner|Sprintplanung|Planification de sprint|Pianificazione sprint",
-          )}
-        </h3>
-        <p>
-          {tr(
-            "Estimate capacity at six focused hours per person per day.|Kapazität bei sechs Stunden pro Person und Tag.|Capacité à six heures par personne et par jour.|Capacità a sei ore per persona al giorno.",
-          )}
-        </p>
-        <label>
-          {tr("People|Personen|Personnes|Persone")} · {team}
-          <input
-            type="range"
-            value={team}
-            min="1"
-            max="12"
-            onChange={(e) => size(e.target.value)}
-          />
-        </label>
-        <label>
-          {tr("Days|Tage|Jours|Giorni")} · {days}
-          <input
-            type="range"
-            value={days}
-            min="1"
-            max="30"
-            onChange={(e) => time(e.target.value)}
-          />
-        </label>
-        <h2 aria-live="polite">{team * days * 6} h</h2>
-      </aside>
-      <aside>
-        <Activity />
-        <h3>
-          {tr(
-            "Release checklist|Release-Checkliste|Liste de validation|Controlli di rilascio",
-          )}
-        </h3>
-        {tr(
-          "Tests passing,Backup verified,Rollback tested,Monitoring active|Tests bestanden,Backup geprüft,Rollback getestet,Monitoring aktiv|Tests réussis,Sauvegarde vérifiée,Retour arrière testé,Supervision active|Test superati,Backup verificato,Ripristino testato,Monitoraggio attivo",
-        )
-          .split(",")
-          .map((v, i) => (
-            <label key={i}>
-              <input
-                type="checkbox"
-                checked={tests[i]}
-                onChange={() => update(tests.map((x, j) => (i === j ? !x : x)))}
-              />
-              {v}
-            </label>
-          ))}
-        <progress value={tests.filter(Boolean).length} max="4" />{" "}
-        <b>{tests.filter(Boolean).length}/4</b>
-      </aside>
-    </section>
-  );
-}
-const address = "Riethofstrasse 10b, 8152 Glattbrugg, Zürich, Switzerland";
-const directions =
-  "https://www.google.com/maps/dir/?api=1&destination=Riethofstrasse%2010b%2C%208152%20Glattbrugg%2C%20Switzerland";
-function LocationCard({ tr }) {
-  const [now, time] = useState(new Date()),
-    [copied, ack] = useState(false);
-  useEffect(() => {
-    const id = setInterval(() => time(new Date()), 15000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <section className="place">
-      <div className="scene">
-        <Clock3 size={16} />
-        Zürich ·{" "}
-        {now.toLocaleTimeString("de-CH", {
-          timeZone: "Europe/Zurich",
-          hour: "2-digit",
-          minute: "2-digit",
-        })}
-      </div>
-      <div>
-        <address>
-          <MapPin /> Riethofstrasse 10b
-          <br />
-          8152 Glattbrugg, Zürich
-          <br />
-          Switzerland
-        </address>
-        <div className="actions">
-          <a href={directions} target="_blank" rel="noreferrer">
-            {tr("Directions|Anfahrt|Itinéraire|Indicazioni")} ↗
-          </a>
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(address);
-                ack(true);
-                setTimeout(() => ack(false), 2400);
-              } catch {
-                window.prompt(
-                  tr(
-                    "Copy address|Adresse kopieren|Copier l’adresse|Copia indirizzo",
-                  ),
-                  address,
-                );
-              }
-            }}
-            aria-live="polite"
-          >
-            {copied
-              ? tr("Copied ✓|Kopiert ✓|Copié ✓|Copiato ✓")
-              : tr(
-                  "Copy address|Adresse kopieren|Copier l’adresse|Copia indirizzo",
-                )}
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-function Planner({ tr, lang, labels, choose, prepare }) {
-  const [selected, pick] = useState([0]),
-    [focus, view] = useState(0);
-  const Icon = icons[focus];
-  return (
-    <div className="planner">
-      <div className="choices">
-        <h3>
-          {tr(
-            "What do you need?|Was benötigen Sie?|Votre besoin|Di cosa hai bisogno?",
-          )}
-        </h3>
-        <p>
-          {tr(
-            "Choose one or more services to create your brief.|Wählen Sie Leistungen für Ihre Anfrage aus.|Choisissez un ou plusieurs services pour votre demande.|Scegli uno o più servizi per la tua richiesta.",
-          )}
-        </p>
-        {paths.map((k, i) => (
-          <button
-            key={k}
-            aria-pressed={selected.includes(i)}
-            onClick={() => {
-              let next = selected.includes(i)
-                ? selected.filter((j) => j !== i)
-                : [...selected, i];
-              pick(next);
-              view(next.includes(i) ? i : (next.at(-1) ?? i));
-            }}
-          >
-            <span>{num(i)}</span>
-            {labels[k]}
-            {selected.includes(i) ? <Check /> : <Plus />}
-          </button>
-        ))}
-      </div>
-      <div className="scope">
-        <small>
-          {tr(
-            "Suggested scope|Projektumfang|Périmètre proposé|Ambito proposto",
-          )}{" "}
-          · {selected.length}/{paths.length}
-        </small>
-        {selected.length > 0 ? (
-          <>
-            <div key={focus} className="preview">
-              <Icon size={36} />
-              <h3>{labels[paths[focus]]}</h3>
-              <p>{services[focus][lang].split("|")[1]}</p>
-              {detail[focus][lang].split("|").map((s) => (
-                <div key={s}>
-                  <CircleCheck size={17} />
-                  {s}
-                </div>
-              ))}
-              <a href={"#" + paths[focus]}>
-                {tr("Service details|Details|Détails|Dettagli")} ↗
-              </a>
-            </div>
-            <a
-              className="btn"
-              href="#contact"
-              onClick={() => {
-                choose(String(selected[0]));
-                prepare(selected);
-              }}
-            >
-              {tr(
-                "Create my brief|Anfrage erstellen|Créer ma demande|Crea la richiesta",
-              )}{" "}
-              <ArrowRight />
-            </a>
-          </>
-        ) : (
-          <p>
-            {tr(
-              "Select a service to begin.|Bitte Leistung auswählen.|Sélectionnez un service.|Seleziona un servizio.",
-            )}
-          </p>
-        )}
-      </div>
-    </div>
   );
 }
 function Inquiry({ tr, lang, service, choose, plan, prepare }) {
@@ -1171,7 +785,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )
         .join("\n"),
     );
-    if (state === "error" || (!email && state === "review")) return;
+    if (state === "error" || (!canSend && state === "review")) return;
     if (state !== "review") {
       set("review");
       return;
@@ -1179,8 +793,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
     set("busy");
     try {
       const r = await fetch(
-        "https://formsubmit.co/ajax/" +
-          encodeURIComponent(email).replace("%40", "@"),
+        "inquiry.ashx",
         {
           method: "POST",
           headers: {
@@ -1285,7 +898,7 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
           {tr("Budget|Budget|Budget|Budget")} (CHF)
           <select name="budget">
             <option>—</option>
-            {["< 5,000", "5,000 – 15,000", "15,000 – 50,000", "50,000 +"].map(
+            {["< 500", "500 – 1,500", "1,500 – 5,000", "5,000 – 15,000", "15,000 +"].map(
               (b) => (
                 <option key={b}>{b}</option>
               ),
@@ -1319,10 +932,10 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
           />
         </label>
         <p className="wide">
-          {email
-            ? tr("FormSubmit forwards your details to our business inbox. Please omit sensitive data.|FormSubmit leitet Ihre Angaben an unser Geschäftspostfach weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées à notre boîte professionnelle. Évitez les données sensibles.|FormSubmit inoltra i dati alla nostra casella aziendale. Evita dati sensibili.")
+          {canSend
+            ? tr("FormSubmit forwards your details to our business inbox. Please omit sensitive data.|FormSubmit leitet Ihre Angaben an unser Anfragepostfach weiter. Bitte keine sensiblen Daten angeben.|FormSubmit transmet vos coordonnées à notre boîte de réception. Évitez les données sensibles.|FormSubmit inoltra i dati alla nostra casella richieste. Evita dati sensibili.")
             : tr("Online delivery is not available yet. Review and download your project brief; no data is sent.|Die Online-Übermittlung ist noch nicht verfügbar. Prüfen und laden Sie Ihre Anfrage herunter; es werden keine Daten gesendet.|L’envoi en ligne n’est pas encore disponible. Vérifiez et téléchargez votre demande; aucune donnée n’est envoyée.|L’invio online non è ancora disponibile. Verifica e scarica la tua richiesta; nessun dato viene inviato.")}
-          {email && <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer"> FormSubmit ↗</a>}
+          {canSend && <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer"> FormSubmit ↗</a>}
         </p>
         {["review", "error", "busy"].includes(state) && (
           <div className="wide review">
@@ -1340,33 +953,6 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
               <ArrowLeft size={16} />
               {tr("Edit details|Angaben ändern|Modifier|Modifica")}
             </button>
-            {email && <><a
-              className="link"
-              href={
-                "mailto:" +
-                email +
-                "?subject=Ostrotic&body=" +
-                encodeURIComponent(draft)
-              }
-            >
-              {tr(
-                "Open email app|E-Mail öffnen|Ouvrir la messagerie|Apri email",
-              )}{" "}
-              ↗
-            </a>
-            <a
-              className="link"
-              target="_blank"
-              rel="noreferrer"
-              href={
-                "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-                email +
-                "&su=Ostrotic&body=" +
-                encodeURIComponent(draft)
-              }
-            >
-              Gmail ↗
-            </a></>}
             <a
               className="link"
               download="Ostrotic.txt"
@@ -1380,8 +966,8 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
         )}
         <button
           className="btn wide"
-          hidden={state === "error" || (!email && reviewing)}
-          disabled={state === "error" || (!email && reviewing)}
+          hidden={state === "error" || (!canSend && reviewing)}
+          disabled={state === "error" || (!canSend && reviewing)}
         >
           {state === "busy"
             ? "…"
@@ -1402,20 +988,9 @@ function Inquiry({ tr, lang, service, choose, plan, prepare }) {
           <>
             <p>
               {tr(
-                "Delivery unconfirmed. Send your details by email instead.|Versand unbestätigt. Bitte per E-Mail senden.|Envoi non confirmé. Utilisez le courriel.|Invio non confermato. Usa la posta elettronica.",
+                "Delivery could not be confirmed. Save your brief, then edit and retry if needed.|Der Versand konnte nicht bestätigt werden. Speichern Sie Ihre Anfrage und versuchen Sie es bei Bedarf erneut.|L’envoi n’a pas pu être confirmé. Enregistrez votre demande puis réessayez si nécessaire.|Invio non confermato. Salva la richiesta e riprova se necessario.",
               )}
             </p>
-            <a
-              className="link"
-              href={
-                "mailto:" +
-                email +
-                "?subject=Ostrotic&body=" +
-                encodeURIComponent(draft)
-              }
-            >
-              Email ↗
-            </a>
           </>
         )}
       </div>

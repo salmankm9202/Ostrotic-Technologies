@@ -44,21 +44,16 @@ export const additions = [
   ],
 ];
 export function Careers({ tr }) {
-  return (
-    <>
-      <div className="join">
-        <small>Ostrotic / {tr("Careers|Karriere|Carrières|Carriere")}</small>
-        <h1>{tr("Unsolicited applications|Initiativbewerbungen|Candidatures spontanées|Candidature spontanee")}<em>.</em></h1>
-        <p>{tr("Interested in working with us? We welcome expressions of interest from people who share our approach to thoughtful software.|Interesse an einer Zusammenarbeit? Wir freuen uns über Initiativbewerbungen von Menschen, die unseren Ansatz teilen.|Envie de travailler avec nous ? Nous accueillons les candidatures spontanées de personnes qui partagent notre approche.|Vuoi lavorare con noi? Accogliamo candidature spontanee da chi condivide il nostro approccio.")}</p>
-      </div>
-      <section className="openings">
-        <small>Zürich · Switzerland</small>
-        <h2>{tr("Introduce yourself|Stellen Sie sich vor|Présentez-vous|Presentati")}<em>.</em></h2>
-        <p className="notice">{tr("No vacancies are currently advertised. Unsolicited applications are welcome; keep your introduction ready until our business contact channel is available.|Derzeit sind keine Stellen ausgeschrieben. Initiativbewerbungen sind willkommen; halten Sie Ihre Vorstellung bereit, bis unser Geschäftskontakt verfügbar ist.|Aucun poste n’est actuellement publié. Les candidatures spontanées sont les bienvenues; préparez votre présentation en attendant notre canal de contact professionnel.|Non ci sono posizioni pubblicate al momento. Le candidature spontanee sono benvenute; prepara la tua presentazione in attesa del canale di contatto aziendale.")}</p>
-        <a className="btn" href="#contact">{tr("Contact|Kontakt|Contact|Contatti")} <ArrowUpRight /></a>
-      </section>
-    </>
-  );
+  return <section className="career-simple">
+    <div className="intro"><small>Ostrotic / {tr("Careers|Karriere|Carrières|Carriere")}</small>
+      <h1>{tr("Unsolicited applications|Initiativbewerbungen|Candidatures spontanées|Candidature spontanee")}<em>.</em></h1>
+      <p>{tr("We welcome expressions of interest from software developers and technology professionals. There are no advertised vacancies at present.|Wir freuen uns über Initiativbewerbungen von Softwareentwicklern und IT-Fachkräften. Derzeit sind keine Stellen ausgeschrieben.|Nous accueillons les candidatures spontanées de développeurs et professionnels des technologies. Aucun poste n’est actuellement publié.|Accogliamo candidature spontanee di sviluppatori e professionisti IT. Al momento non ci sono posizioni aperte.")}</p>
+    </div>
+    <aside><h3>{tr("Introduce yourself|Stellen Sie sich vor|Présentez-vous|Presentati")}</h3>
+      <p>{tr("Briefly outline your background, technical interests and the type of collaboration you are looking for. Please do not submit confidential documents through the general inquiry form.|Beschreiben Sie kurz Ihren Hintergrund, technische Interessen und die gewünschte Zusammenarbeit. Bitte senden Sie keine vertraulichen Dokumente über das allgemeine Kontaktformular.|Présentez brièvement votre parcours, vos intérêts techniques et la collaboration recherchée. N’envoyez pas de documents confidentiels via le formulaire général.|Descrivi brevemente il tuo percorso, gli interessi tecnici e il tipo di collaborazione. Non inviare documenti riservati tramite il modulo generale.")}</p>
+      <a className="btn" href="#contact">{tr("Contact|Kontakt|Contact|Contatti")} <ArrowUpRight /></a>
+    </aside>
+  </section>;
 }
 export function Delivery({ tr }) {
   const items = [

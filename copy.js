@@ -21,10 +21,10 @@ export const slides = [
 ];
 export const descriptions = [
   [
-    "We design and build custom software, web platforms and mobile apps for businesses in Switzerland and beyond.",
-    "Wir entwickeln individuelle Software, Webplattformen und mobile Apps für Unternehmen in der Schweiz und darüber hinaus.",
-    "Nous concevons des logiciels sur mesure, des plateformes web et des applications mobiles en Suisse et ailleurs.",
-    "Creiamo software su misura, piattaforme web e app mobili per aziende in Svizzera e oltre.",
+    "Development of web applications, internal tools and data automation that helps teams work more efficiently.",
+    "Wir entwickeln Webanwendungen, interne Werkzeuge und Datenautomatisierung für effizientere Arbeitsabläufe.",
+    "Nous développons des applications web, des outils internes et des automatisations pour améliorer le travail des équipes.",
+    "Sviluppiamo applicazioni web, strumenti interni e automazioni per rendere il lavoro più efficiente.",
   ],
   [
     "We connect your existing tools with APIs so orders, payments and updates reach the people who need them.",
@@ -47,10 +47,10 @@ export const services = [
     "Software su misura|Portali, dashboard e strumenti interni per i tuoi processi, dagli ordini ai report.",
   ],
   [
-    "Web experiences|Fast, accessible websites and web apps with responsive layouts and content your team can update.",
+    "Web development|Fast, accessible websites and web apps with responsive layouts and content your team can update.",
     "Webentwicklung|Schnelle, barrierearme Websites und Web-Apps mit flexiblen Layouts und pflegbaren Inhalten.",
-    "Expériences web|Sites et applications rapides et accessibles, adaptés à tous les écrans et faciles à mettre à jour.",
-    "Esperienze web|Siti e applicazioni veloci e accessibili, adattabili e facili da aggiornare.",
+    "Développement web|Sites et applications rapides et accessibles, adaptés à tous les écrans et faciles à mettre à jour.",
+    "Sviluppo web|Siti e applicazioni veloci e accessibili, adattabili e facili da aggiornare.",
   ],
   [
     "Mobile apps|iOS and Android products with onboarding, notifications and offline access tailored to the way your customers work.",
@@ -123,9 +123,9 @@ export const questions = [
     "Potete lavorare su software esistente?|Sì. Esaminiamo codice e distribuzione prima di proporre le modifiche.",
   ],
   [
-    "Is QuickFix available today?|QuickFix Switzerland is in development. The preview on this site is illustrative and does not accept bookings.",
-    "Ist QuickFix schon verfügbar?|QuickFix Switzerland ist in Entwicklung. In der Vorschau sind keine Buchungen möglich.",
-    "QuickFix est-il disponible ?|QuickFix Switzerland est en développement. Cet aperçu ne permet pas de réserver.",
-    "QuickFix è già disponibile?|QuickFix Switzerland è in sviluppo. Questa anteprima non accetta prenotazioni.",
+    "Do you accept small projects?|Yes, we can discuss focused improvements, automation scripts, integrations or bug fixes as well as larger projects.",
+    "Übernehmen Sie auch kleine Projekte?|Ja, wir besprechen gezielte Verbesserungen, Automatisierungen, Schnittstellen und Fehlerbehebungen ebenso wie größere Projekte.",
+    "Acceptez-vous les petits projets ?|Oui, nous pouvons discuter d’améliorations ciblées, d’automatisations, d’intégrations et de correctifs.",
+    "Accettate progetti piccoli?|Sì, possiamo discutere miglioramenti mirati, automazioni, integrazioni e correzioni.",
   ],
 ];
