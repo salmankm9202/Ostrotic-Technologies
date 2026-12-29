@@ -51,6 +51,7 @@ function ContactDetails({tr, compact = false}) {
   return <div className={"contact-links" + (compact ? " compact" : "")}>
     <a href={emailHref()}><span className="contact-icon"><Mail size={21}/></span><span><small>{tr("EMAIL|E-MAIL|E-MAIL|EMAIL")}</small><strong>{businessEmail}</strong></span><ArrowUpRight size={17} className="contact-arrow"/></a>
     <a href={telephoneHref}><span className="contact-icon"><Phone size={21}/></span><span><small>{tr("PHONE|TELEFON|TÉLÉPHONE|TELEFONO")}</small><strong>{businessPhone}</strong></span><ArrowUpRight size={17} className="contact-arrow"/></a>
+    <div className="contact-address"><span className="contact-icon"><MapPin size={21}/></span><span><small>{tr("POSTAL ADDRESS|POSTANSCHRIFT|ADRESSE POSTALE|INDIRIZZO POSTALE")}</small><strong>Riethofstrasse 10b<br/>8152 Glattbrugg, {tr("Switzerland|Schweiz|Suisse|Svizzera")}</strong></span></div>
   </div>;
 }
 const num = (i) => "0" + (i + 1);

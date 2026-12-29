@@ -1595,3 +1595,175 @@ form :is(input,select,textarea):focus-visible {outline:2px solid #729c34;outline
 footer .footer-bottom + p {margin:5px 0 0;font-size:12px;}
 @media(max-width:950px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px;}.footer-contact{grid-column:1/-1;}.footer-contact .contact-links{grid-template-columns:1fr 1fr;}}
 @media(max-width:620px){.hero .copy h1{max-width:100%;}.footer-grid{grid-template-columns:1fr;gap:26px;}.footer-contact{grid-column:auto;}.footer-contact .contact-links{grid-template-columns:1fr;}.footer-brand p{max-width:34ch;}.contact-links{margin-top:18px;}.email-brief{width:100%;margin:10px 0;}}
+
+/* Studio 10 — technology-led visual system; no content or form logic changes. */
+:root {
+  --tech-ink:#071727;
+  --tech-panel:#102438;
+  --tech-muted:#a8bcca;
+  --tech-accent:#bfff57;
+  --tech-rule:#2b4155;
+  --tech-grid:rgba(143,198,225,.10);
+  --tech-paper:#f4f7f9;
+  --gray:#41566a;
+  --line:#dbe4eb;
+}
+body {background:var(--tech-paper);color:var(--tech-ink);}
+header {border-bottom-color:#c3d9e72b;}
+header.solid {background:rgba(7,23,39,.97);}
+.bar .btn {box-shadow:0 3px 20px #a8ef371c;}
+.bar nav {gap:clamp(16px,1.8vw,28px);}
+nav a[aria-current]::after {height:2px;bottom:-7px;border-radius:2px;}
+.logo:hover,.bar nav a:hover {opacity:1;}
+.bar nav a:hover {color:var(--tech-accent);}
+.language {border:1px solid #a6bdce3b;border-radius:8px;padding:8px 9px;}
+
+.hero {background:var(--tech-ink);}
+.hero:after,.slide0:after {
+  background:
+    linear-gradient(90deg,#061622fa 0%,#061622d9 34%,#06162274 67%,#0616221f 100%),
+    linear-gradient(0deg,#061622d9 0%,transparent 46%);
+}
+.hero::before {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--tech-grid) 1px,transparent 1px),linear-gradient(90deg,var(--tech-grid) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(90deg,#000 0%,#0008 34%,transparent 70%);
+  opacity:.42;
+}
+.heroInner,.slide0 .heroInner {z-index:1;}
+.hero .copy {max-width:min(780px,100%);}
+.hero .copy h1 {font-size:clamp(46px,5.4vw,88px);max-width:15ch;line-height:1.065;letter-spacing:-.052em;}
+.hero .copy p {max-width:41ch;color:#e1eaf1;line-height:1.65;}
+.hero .copy small {border:1px solid #b6d3e03e;border-radius:5px;padding:8px 10px;gap:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;letter-spacing:.085em;background:#0b263a8c;}
+.hero .copy small i {flex:none;width:7px;height:7px;}
+.btn,.ghost {font-weight:780;letter-spacing:0;border-radius:7px;}
+.hero .btn {box-shadow:0 8px 30px #8bc81824;}
+.hero .ghost {border-color:#b6d3e065;background:#10243865;}
+.hero .ghost:hover {background:#fff;color:var(--tech-ink);}
+.controls {border-top:1px solid #b6d3e034;padding-top:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;}
+.controls .circle {border-radius:10px;background:#1024388c;}
+.controls .circle:hover {background:var(--tech-accent);}
+
+/* Separate high-contrast stack band clearly communicates engineering capabilities. */
+.stack {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
+  background:#0c2033;color:#e4edf4;border-block:1px solid #2b4155;
+  padding:13px max(6%,calc((100% - 1380px)/2));
+}
+.stack span {justify-content:center;border-inline-end:1px solid #2b4155;padding:14px 10px;gap:10px;font-size:14px;letter-spacing:0;font-weight:690;min-width:0;}
+.stack span:last-child {border-inline-end:0;}
+.stack svg {fill:#b0c9d8;color:#b0c9d8;width:23px;height:23px;flex:none;}
+.stack span:hover svg {fill:var(--tech-accent);color:var(--tech-accent);}
+
+.block>small,.intro>small {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:720;letter-spacing:.10em;color:#486174;}
+.block>small::before,.intro>small::before {width:21px;background:#5c8e19;height:2px;}
+.cards {gap:18px;}
+.cards a {
+  position:relative;min-width:0;overflow:hidden;
+  border-radius:14px;border:1px solid #d6e2e9;
+  box-shadow:0 8px 24px #15365108;
+  padding:27px;background:#fff;
+  transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
+}
+.cards a > svg:first-child {padding:10px;width:48px;height:48px;border-radius:10px;background:#edf4f7;border:1px solid #dae7ed;color:#315a70;display:inline-block;vertical-align:middle;}
+.cards a > svg:nth-child(2) {color:#648198;margin-top:9px;transform:none;transition:transform .2s;color:#587085;}
+.cards a h3 {margin-top:24px;line-height:1.3;font-weight:740;}
+.cards a p {max-width:45ch;font-size:15px;color:#506579;line-height:1.72;}
+.cards a:hover,.cards a:focus-visible {opacity:1;background:#fff;border-color:#86b64f;box-shadow:0 14px 34px #17395215;transform:translateY(-3px);}
+.cards a:hover > svg:first-child,.cards a:focus-visible > svg:first-child {background:#e8f8d4;border-color:#c4df98;color:#416c12;}
+.cards a:hover > svg:nth-child(2),.cards a:focus-visible > svg:nth-child(2) {transform:translate(2px,-2px);color:#416c12;}
+.featured-cards a::after {position:absolute;right:0;bottom:0;content:"";width:76px;height:76px;pointer-events:none;opacity:.6;background-image:radial-gradient(#dce8ef 1px,transparent 1px);background-size:9px 9px;mask-image:linear-gradient(135deg,transparent 10%,black 80%);}
+.featured-cards a > * {position:relative;z-index:1;}
+
+/* Dark system architecture panel, using existing solution examples only. */
+.example-section {
+  position:relative;isolation:isolate;padding:clamp(30px,4.7vw,66px);border:1px solid #233b50;
+  background-color:#10263b;background-image:linear-gradient(#4e8ca10c 1px,transparent 1px),linear-gradient(90deg,#4e8ca10c 1px,transparent 1px),radial-gradient(ellipse at top right,#284966 0%,transparent 55%);
+  background-size:36px 36px,36px 36px,auto;
+  border-radius:18px;color:#e8f0f5;margin-top:10px;margin-bottom:10px;
+}
+.example-section h2 {color:#f7fafc;}
+.example-section h2 em {color:var(--tech-accent);}
+.example-section>small {color:#cfdfeb;}
+.example-section>small::before {background:var(--tech-accent);}
+.example-section .row .link {color:var(--tech-accent);}
+.example-section .example-cards a {background:#0b2033;border:1px solid #3a556b;color:#f4f8fa;box-shadow:none;}
+.example-section .example-cards a:hover,.example-section .example-cards a:focus-visible {background:#18364b;border-color:#a3df55;}
+.example-section .example-cards a > svg:first-child {background:#1e3a50;border-color:#3a5369;color:var(--tech-accent);}
+.example-section .example-cards a > svg:nth-child(2) {color:#c3d9e9;}
+.example-section .example-cards a small {color:#a7c4d5;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;margin-top:20px;letter-spacing:.035em;}
+.example-section .example-cards a h3 {margin-top:10px;color:#f0f5fa;}
+.example-section .example-cards a p {color:#c1d2e0;}
+.inner .example-cards a {border-top:3px solid #477c92;}
+
+.approachHome {border-top:0;}
+.process {gap:14px;}
+.process article {border:1px solid #d9e5ec;border-radius:12px;padding:21px 19px;background:#fff;}
+.process article small {font:700 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#44667a;letter-spacing:0;}
+.process article small::before {background:#8cba40;width:17px;}
+.process h3 {margin:18px 0 10px;}
+.process article p {font-size:14px;line-height:1.7;}
+
+.inner .intro {margin-bottom:clamp(28px,4vw,50px);}
+.banner {border-radius:14px;}
+.contact-links>a {border-color:#d9e5ec;box-shadow:0 3px 15px #163b5408;}
+.contact-icon {background:#e7f2f6;color:#2e5b73;}
+.contact-summary {background:#ecf2f6;border-color:#d8e4eb;}
+.contact-summary .line {border-bottom-color:#d0dce4;}
+form {border-color:#d7e4ed;box-shadow:0 18px 48px #183a5010;border-radius:14px;}
+form label {color:#254057;}
+form input,form select,form textarea {border-color:#d0dce5;background:#f8fbfd;}
+form :is(input,select,textarea):focus-visible {outline:2px solid #4f8130;outline-offset:2px;}
+form button.btn {min-height:50px;}
+.review {background:#eaf2f6;}
+footer {background:#0b1d2c;border-top:1px solid #2b4155;}
+footer .row {position:relative;border:1px solid #34536b;border-radius:12px;padding:26px 28px;background:linear-gradient(115deg,#172f43,#10253a);margin-bottom:30px;}
+footer .row h2 {color:#eff6fc;}
+.footer-contact .contact-links > a {background:#122b3f;border-color:#2e495d;}
+.footer-contact .contact-icon {background:#244b45;color:var(--tech-accent);}
+.footer-contact .contact-links strong {color:#f4f7fa;}
+.footer-bottom {border-color:#2b4155;}
+
+@media (max-width:1020px) {
+  .hero .copy h1 {font-size:clamp(42px,6.5vw,72px);}
+  .stack {grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 5%;}
+  .stack span:nth-child(3) {border-inline-end:0;}
+  .stack span:nth-child(-n+3) {border-bottom:1px solid #2b4155;}
+  .example-section {padding:clamp(25px,4vw,44px);}
+}
+@media (max-width:760px) {
+  .hero:after,.slide0:after {background:linear-gradient(90deg,#071727ec,#07172776),linear-gradient(0deg,#061622d9,transparent 65%);}
+  .hero::before {background-size:42px 42px;mask-image:linear-gradient(90deg,#000 0%,#0004 100%);}
+  .hero .copy h1 {font-size:clamp(34px,8.1vw,54px);max-width:100%;line-height:1.13;}
+  .hero .copy small {padding:6px 8px;letter-spacing:.035em;}
+  .hero .copy p {font-size:16px;line-height:1.55;}
+  .controls{padding-top:9px;bottom:15px;}
+  .stack span {padding:12px 4px;font-size:clamp(11px,3.1vw,14px);gap:6px;}
+  .stack svg {width:18px;height:18px;}
+  .example-section {padding:24px clamp(14px,4vw,24px);border-radius:14px;}
+  .example-section .row {margin-bottom:20px;}
+  .cards a {padding:22px;}
+  .cards a h3 {margin-top:17px;}
+  .process {gap:12px;}
+  .process article {padding:17px 15px;}
+  footer .row {padding:23px 20px;}
+  .bar .language {padding:6px;}
+}
+@media (max-width:390px) {
+  .stack {padding-inline:3%;}
+  .stack span {gap:5px;}
+  .stack svg {width:15px;height:15px;}
+  .hero .copy h1 {font-size:clamp(30px,8.25vw,37px);}
+  .example-section .cards a {padding:18px;}
+  .process {grid-template-columns:1fr;}
+  .hero .copy small {font-size:9px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .cards a,.cards a>svg:nth-child(2),.btn,.ghost {transition:none;}
+  .cards a:hover,.cards a:focus-visible,.cards a:hover>svg:nth-child(2),.cards a:focus-visible>svg:nth-child(2) {transform:none;}
+}
+
+.contact-address {display:flex;align-items:center;gap:14px;min-width:0;border:1px solid #d9e5ec;background:#fff;border-radius:14px;padding:15px 17px;color:#112329;}
+.footer-contact .contact-address {background:#122b3f;color:#f1f6f5;border-color:#2e495d;padding:10px 12px;border-radius:11px;}
+.footer-contact .contact-address small {color:#a4b8b5;}
